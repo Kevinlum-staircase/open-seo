@@ -11,6 +11,7 @@
 import * as Cloudflare from "alchemy/Cloudflare";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
+import { forkAccessSettings } from "./alchemy.fork-access.ts";
 
 const WORKER_PREFIX = "open-seo";
 
@@ -71,6 +72,8 @@ export const emailAccessGate = (options: {
   managedOAuth?: boolean;
 }) =>
   Effect.gen(function* () {
+    // Fork: dashboard settings alchemy would otherwise reset (see the file).
+    const fork = options.managedOAuth ? yield* forkAccessSettings : undefined;
     const allow = yield* Cloudflare.Access.Policy(options.policyId, {
       name: options.policyName,
       decision: "allow",
@@ -89,6 +92,7 @@ export const emailAccessGate = (options: {
           ]
         : undefined,
       policies: [allow.policyId],
+      sessionDuration: fork?.sessionDuration,
       // Lets CLI and desktop MCP clients register localhost callbacks.
       // Unset fields (HTTPS redirect URIs, token lifetimes) keep whatever is
       // set in the dashboard.
@@ -99,7 +103,9 @@ export const emailAccessGate = (options: {
               enabled: true,
               allowAnyOnLocalhost: true,
               allowAnyOnLoopback: true,
+              allowedUris: fork?.allowedUris,
             },
+            grant: { sessionDuration: fork?.grantSessionDuration },
           }
         : undefined,
     });
