@@ -3,6 +3,9 @@ import type { BillingCustomerContext } from "@/server/billing/subscription";
 import { createDataforseoClient } from "@/server/lib/dataforseo";
 import type { SerpLiveItem } from "@/server/lib/dataforseo/serp";
 import { normalizeDomainInput } from "@/server/lib/domainUtils";
+import { AppError } from "@/server/lib/errors";
+import { buildCacheKey } from "@/server/lib/r2-cache";
+import { readMergedSerps } from "@/server/features/keywords/services/research/serpReads";
 import { fetchPageHtml } from "@/server/lib/scrape";
 import { stripTrackingParams } from "@/server/lib/trackingParams";
 import {
@@ -192,14 +195,35 @@ async function getBenchmark(input: {
     : null;
   const competitorCount = input.competitorCount ?? DEFAULT_COMPETITOR_COUNT;
 
-  // Step 1: live results. One metered request.
+  // Step 1: the search results. Google serves automated readers pages that
+  // vary, so the shared SERP reader reads the query three times and merges
+  // them (the same reads get_serp_results uses). The same query again within
+  // 12 hours is answered from its receipt at no charge.
   const client = createDataforseoClient(input.billing);
-  const items = await client.serp.live({
+  const query = {
     keyword: input.keyword,
     locationCode: input.locationCode,
     languageCode: input.languageCode,
     depth: SERP_DEPTH,
-  });
+  };
+  const [outcome] = await readMergedSerps(input.billing, [
+    {
+      query,
+      receiptKey: await buildCacheKey("draft-benchmark:serp-reads", {
+        organizationId: input.billing.organizationId,
+        ...query,
+        device: "desktop",
+      }),
+    },
+  ]);
+  if (outcome.status === "failed") throw outcome.error;
+  if (outcome.status === "processing") {
+    throw new AppError(
+      "UPSTREAM_UNAVAILABLE",
+      "The Google results are still being collected. Call again in about a minute to pick them up at no extra charge.",
+    );
+  }
+  const items = outcome.items;
 
   const organic = items
     .filter((item) => item.type === "organic")

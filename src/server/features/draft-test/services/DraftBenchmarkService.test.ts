@@ -3,11 +3,20 @@ import { DraftBenchmarkService } from "./DraftBenchmarkService";
 
 const mocks = vi.hoisted(() => ({
   createDataforseoClient: vi.fn(),
+  readMergedSerps: vi.fn(),
   fetchPageHtml: vi.fn(),
 }));
 
 vi.mock("@/server/lib/dataforseo", () => ({
   createDataforseoClient: mocks.createDataforseoClient,
+}));
+
+vi.mock("@/server/features/keywords/services/research/serpReads", () => ({
+  readMergedSerps: mocks.readMergedSerps,
+}));
+
+vi.mock("@/server/lib/r2-cache", () => ({
+  buildCacheKey: vi.fn(async () => "receipt-key"),
 }));
 
 vi.mock("@/server/lib/scrape", () => ({
@@ -35,19 +44,23 @@ function benchmark(overrides: { detail: "full" | "summary"; ownUrl?: string }) {
 
 beforeEach(() => {
   mocks.createDataforseoClient.mockReturnValue({
-    serp: {
-      live: vi.fn().mockResolvedValue([
+    backlinks: { bulkReferringDomains: vi.fn().mockResolvedValue([]) },
+  });
+  mocks.readMergedSerps.mockResolvedValue([
+    {
+      status: "completed",
+      items: [
         {
           type: "organic",
           rank_group: 1,
           domain: "rival.com",
           url: "https://rival.com/page",
           title: "Rival",
+          seenIn: 3,
         },
-      ]),
+      ],
     },
-    backlinks: { bulkReferringDomains: vi.fn().mockResolvedValue([]) },
-  });
+  ]);
   mocks.fetchPageHtml.mockResolvedValue(PAGE_HTML);
 });
 

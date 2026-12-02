@@ -12,62 +12,79 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as AuthErrorRouteImport } from './routes/auth-error'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AuthRouteImport } from './routes/_auth'
-import { Route as ProjectRouteRouteImport } from './routes/_project/route'
 import { Route as AppRouteRouteImport } from './routes/_app/route'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as StripeProjectsLoginRouteImport } from './routes/stripe-projects.login'
 import { Route as RReportIdRouteImport } from './routes/r/$reportId'
+import { Route as ApiSignUpStatusRouteImport } from './routes/api/sign-up-status'
+import { Route as ApiPrivacyRegionRouteImport } from './routes/api/privacy-region'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiCspReportRouteImport } from './routes/api/csp-report'
 import { Route as AcceptInvitationIdRouteImport } from './routes/accept-invitation.$id'
 import { Route as AuthenticatedSubscribeRouteImport } from './routes/_authenticated.subscribe'
 import { Route as AuthenticatedOauthConsentRouteImport } from './routes/_authenticated.oauth-consent'
 import { Route as AuthSignUpRouteImport } from './routes/_auth.sign-up'
 import { Route as AuthSignInRouteImport } from './routes/_auth.sign-in'
-import { Route as AppTeamRouteImport } from './routes/_app/team'
 import { Route as AppSupportRouteImport } from './routes/_app/support'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
 import { Route as AppProjectsRouteImport } from './routes/_app/projects'
 import { Route as AppBillingRouteImport } from './routes/_app/billing'
 import { Route as AppAiRouteImport } from './routes/_app/ai'
 import { Route as Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport } from './routes/[.well-known]/openai-apps-challenge'
+import { Route as Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRouteImport } from './routes/[.well-known]/http-message-signatures-directory'
 import { Route as STokenIndexRouteImport } from './routes/s/$token/index'
+import { Route as ETokenIndexRouteImport } from './routes/e/$token/index'
 import { Route as AuthenticatedOnboardingIndexRouteImport } from './routes/_authenticated.onboarding.index'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app/settings/index'
 import { Route as STokenRawRouteImport } from './routes/s/$token/raw'
 import { Route as STokenOgDotpngRouteImport } from './routes/s/$token/og[.]png'
+import { Route as ReportMapGrantCopyrightRouteImport } from './routes/report-map/$grant/copyright'
+import { Route as ETokenDataRouteImport } from './routes/e/$token/data'
+import { Route as ETokenWidgetRouteImport } from './routes/e/$token/$widget'
 import { Route as ApiAutumnSplatRouteImport } from './routes/api/autumn/$'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AppSettingsOrganizationRouteImport } from './routes/_app/settings/organization'
 import { Route as AppHelpOpenrouterApiKeyRouteImport } from './routes/_app/help/openrouter-api-key'
 import { Route as AppHelpDataforseoApiKeyRouteImport } from './routes/_app/help/dataforseo-api-key'
-import { Route as ProjectPProjectIdRouteRouteImport } from './routes/_project/p/$projectId/route'
-import { Route as ProjectPProjectIdIndexRouteImport } from './routes/_project/p/$projectId/index'
+import { Route as AppBillingFixPaymentRouteImport } from './routes/_app/billing_.fix-payment'
+import { Route as AppPProjectIdRouteRouteImport } from './routes/_app/p/$projectId/route'
+import { Route as AppPProjectIdIndexRouteImport } from './routes/_app/p/$projectId/index'
 import { Route as ApiGscOauthCallbackRouteImport } from './routes/api/gsc/oauth/callback'
 import { Route as ApiGa4OauthCallbackRouteImport } from './routes/api/ga4/oauth/callback'
-import { Route as ProjectPProjectIdSettingsRouteImport } from './routes/_project/p/$projectId/settings'
-import { Route as ProjectPProjectIdSearchPerformanceRouteImport } from './routes/_project/p/$projectId/search-performance'
-import { Route as ProjectPProjectIdSavedRouteImport } from './routes/_project/p/$projectId/saved'
-import { Route as ProjectPProjectIdSamRouteImport } from './routes/_project/p/$projectId/sam'
-import { Route as ProjectPProjectIdRankTrackingRouteImport } from './routes/_project/p/$projectId/rank-tracking'
-import { Route as ProjectPProjectIdPromptExplorerRouteImport } from './routes/_project/p/$projectId/prompt-explorer'
-import { Route as ProjectPProjectIdKeywordsRouteImport } from './routes/_project/p/$projectId/keywords'
-import { Route as ProjectPProjectIdDomainRouteImport } from './routes/_project/p/$projectId/domain'
-import { Route as ProjectPProjectIdContextRouteImport } from './routes/_project/p/$projectId/context'
-import { Route as ProjectPProjectIdBrandLookupRouteImport } from './routes/_project/p/$projectId/brand-lookup'
-import { Route as ProjectPProjectIdBacklinksRouteImport } from './routes/_project/p/$projectId/backlinks'
-import { Route as ProjectPProjectIdAuditRouteImport } from './routes/_project/p/$projectId/audit'
-import { Route as ProjectPProjectIdSettingsIndexRouteImport } from './routes/_project/p/$projectId/settings/index'
-import { Route as ProjectPProjectIdReportsIndexRouteImport } from './routes/_project/p/$projectId/reports/index'
-import { Route as ProjectPProjectIdRankTrackingIndexRouteImport } from './routes/_project/p/$projectId/rank-tracking/index'
-import { Route as ProjectPProjectIdAuditIndexRouteImport } from './routes/_project/p/$projectId/audit/index'
-import { Route as ProjectPProjectIdSettingsIntegrationsRouteImport } from './routes/_project/p/$projectId/settings/integrations'
-import { Route as ProjectPProjectIdSettingsContextRouteImport } from './routes/_project/p/$projectId/settings/context'
-import { Route as ProjectPProjectIdReportsTemplatesRouteImport } from './routes/_project/p/$projectId/reports/templates'
-import { Route as ProjectPProjectIdReportsReportIdRouteImport } from './routes/_project/p/$projectId/reports/$reportId'
-import { Route as ProjectPProjectIdRankTrackingConfigIdRouteImport } from './routes/_project/p/$projectId/rank-tracking/$configId'
-import { Route as ProjectPProjectIdAuditIssuesResultIdRouteImport } from './routes/_project/p/$projectId/audit/issues/$resultId'
+import { Route as AppPProjectIdSettingsRouteImport } from './routes/_app/p/$projectId/settings'
+import { Route as AppPProjectIdSearchPerformanceRouteImport } from './routes/_app/p/$projectId/search-performance'
+import { Route as AppPProjectIdSavedRouteImport } from './routes/_app/p/$projectId/saved'
+import { Route as AppPProjectIdSamRouteImport } from './routes/_app/p/$projectId/sam'
+import { Route as AppPProjectIdRankTrackingRouteImport } from './routes/_app/p/$projectId/rank-tracking'
+import { Route as AppPProjectIdPromptExplorerRouteImport } from './routes/_app/p/$projectId/prompt-explorer'
+import { Route as AppPProjectIdLocalSeoRouteImport } from './routes/_app/p/$projectId/local-seo'
+import { Route as AppPProjectIdKeywordsRouteImport } from './routes/_app/p/$projectId/keywords'
+import { Route as AppPProjectIdDomainRouteImport } from './routes/_app/p/$projectId/domain'
+import { Route as AppPProjectIdContextRouteImport } from './routes/_app/p/$projectId/context'
+import { Route as AppPProjectIdBrandLookupRouteImport } from './routes/_app/p/$projectId/brand-lookup'
+import { Route as AppPProjectIdBacklinksRouteImport } from './routes/_app/p/$projectId/backlinks'
+import { Route as AppPProjectIdAiVisibilityRouteImport } from './routes/_app/p/$projectId/ai-visibility'
+import { Route as AppPProjectIdSettingsIndexRouteImport } from './routes/_app/p/$projectId/settings/index'
+import { Route as AppPProjectIdReportsIndexRouteImport } from './routes/_app/p/$projectId/reports/index'
+import { Route as AppPProjectIdRankTrackingIndexRouteImport } from './routes/_app/p/$projectId/rank-tracking/index'
+import { Route as AppPProjectIdLocalSeoIndexRouteImport } from './routes/_app/p/$projectId/local-seo/index'
+import { Route as AppPProjectIdAuditIndexRouteImport } from './routes/_app/p/$projectId/audit/index'
+import { Route as AppPProjectIdAiVisibilityIndexRouteImport } from './routes/_app/p/$projectId/ai-visibility/index'
+import { Route as ReportMapGrantZXYRouteImport } from './routes/report-map/$grant/$z/$x/$y'
+import { Route as AppPProjectIdSettingsIntegrationsRouteImport } from './routes/_app/p/$projectId/settings/integrations'
+import { Route as AppPProjectIdSettingsContextRouteImport } from './routes/_app/p/$projectId/settings/context'
+import { Route as AppPProjectIdReportsTemplatesRouteImport } from './routes/_app/p/$projectId/reports/templates'
+import { Route as AppPProjectIdReportsReportIdRouteImport } from './routes/_app/p/$projectId/reports/$reportId'
+import { Route as AppPProjectIdRankTrackingConfigIdRouteImport } from './routes/_app/p/$projectId/rank-tracking/$configId'
+import { Route as AppPProjectIdLocalSeoTrackerIdRouteImport } from './routes/_app/p/$projectId/local-seo/$trackerId'
+import { Route as AppPProjectIdAiVisibilityResearchRouteImport } from './routes/_app/p/$projectId/ai-visibility/research'
+import { Route as AppPProjectIdAuditIssuesResultIdRouteImport } from './routes/_app/p/$projectId/audit/issues/$resultId'
+import { Route as AppPProjectIdAiVisibilityPromptsPromptIdRouteImport } from './routes/_app/p/$projectId/ai-visibility/prompts/$promptId'
+import { Route as ApiLocalSeoMapsProjectIdZXYRouteImport } from './routes/api/local-seo/maps/$projectId/$z/$x/$y'
 
 const VerifyEmailRoute = VerifyEmailRouteImport.update({
   id: '/verify-email',
@@ -84,6 +101,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ConnectRoute = ConnectRouteImport.update({
+  id: '/connect',
+  path: '/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthErrorRoute = AuthErrorRouteImport.update({
   id: '/auth-error',
   path: '/auth-error',
@@ -97,10 +119,6 @@ const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectRouteRoute = ProjectRouteRouteImport.update({
-  id: '/_project',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
@@ -110,14 +128,34 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const StripeProjectsLoginRoute = StripeProjectsLoginRouteImport.update({
+  id: '/stripe-projects/login',
+  path: '/stripe-projects/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RReportIdRoute = RReportIdRouteImport.update({
   id: '/r/$reportId',
   path: '/r/$reportId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSignUpStatusRoute = ApiSignUpStatusRouteImport.update({
+  id: '/api/sign-up-status',
+  path: '/api/sign-up-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPrivacyRegionRoute = ApiPrivacyRegionRouteImport.update({
+  id: '/api/privacy-region',
+  path: '/api/privacy-region',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCspReportRoute = ApiCspReportRouteImport.update({
+  id: '/api/csp-report',
+  path: '/api/csp-report',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AcceptInvitationIdRoute = AcceptInvitationIdRouteImport.update({
@@ -145,11 +183,6 @@ const AuthSignInRoute = AuthSignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
   getParentRoute: () => AuthRoute,
-} as any)
-const AppTeamRoute = AppTeamRouteImport.update({
-  id: '/team',
-  path: '/team',
-  getParentRoute: () => AppRouteRoute,
 } as any)
 const AppSupportRoute = AppSupportRouteImport.update({
   id: '/support',
@@ -182,9 +215,20 @@ const Char91DotwellKnownChar93OpenaiAppsChallengeRoute =
     path: '/.well-known/openai-apps-challenge',
     getParentRoute: () => rootRouteImport,
   } as any)
+const Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute =
+  Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRouteImport.update({
+    id: '/.well-known/http-message-signatures-directory',
+    path: '/.well-known/http-message-signatures-directory',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const STokenIndexRoute = STokenIndexRouteImport.update({
   id: '/s/$token/',
   path: '/s/$token/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ETokenIndexRoute = ETokenIndexRouteImport.update({
+  id: '/e/$token/',
+  path: '/e/$token/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedOnboardingIndexRoute =
@@ -206,6 +250,21 @@ const STokenRawRoute = STokenRawRouteImport.update({
 const STokenOgDotpngRoute = STokenOgDotpngRouteImport.update({
   id: '/s/$token/og.png',
   path: '/s/$token/og.png',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportMapGrantCopyrightRoute = ReportMapGrantCopyrightRouteImport.update({
+  id: '/report-map/$grant/copyright',
+  path: '/report-map/$grant/copyright',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ETokenDataRoute = ETokenDataRouteImport.update({
+  id: '/e/$token/data',
+  path: '/e/$token/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ETokenWidgetRoute = ETokenWidgetRouteImport.update({
+  id: '/e/$token/$widget',
+  path: '/e/$token/$widget',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAutumnSplatRoute = ApiAutumnSplatRouteImport.update({
@@ -233,15 +292,20 @@ const AppHelpDataforseoApiKeyRoute = AppHelpDataforseoApiKeyRouteImport.update({
   path: '/help/dataforseo-api-key',
   getParentRoute: () => AppRouteRoute,
 } as any)
-const ProjectPProjectIdRouteRoute = ProjectPProjectIdRouteRouteImport.update({
+const AppBillingFixPaymentRoute = AppBillingFixPaymentRouteImport.update({
+  id: '/billing_/fix-payment',
+  path: '/billing/fix-payment',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppPProjectIdRouteRoute = AppPProjectIdRouteRouteImport.update({
   id: '/p/$projectId',
   path: '/p/$projectId',
-  getParentRoute: () => ProjectRouteRoute,
+  getParentRoute: () => AppRouteRoute,
 } as any)
-const ProjectPProjectIdIndexRoute = ProjectPProjectIdIndexRouteImport.update({
+const AppPProjectIdIndexRoute = AppPProjectIdIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => ProjectPProjectIdRouteRoute,
+  getParentRoute: () => AppPProjectIdRouteRoute,
 } as any)
 const ApiGscOauthCallbackRoute = ApiGscOauthCallbackRouteImport.update({
   id: '/api/gsc/oauth/callback',
@@ -253,345 +317,450 @@ const ApiGa4OauthCallbackRoute = ApiGa4OauthCallbackRouteImport.update({
   path: '/api/ga4/oauth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectPProjectIdSettingsRoute =
-  ProjectPProjectIdSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
-  } as any)
-const ProjectPProjectIdSearchPerformanceRoute =
-  ProjectPProjectIdSearchPerformanceRouteImport.update({
+const AppPProjectIdSettingsRoute = AppPProjectIdSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppPProjectIdRouteRoute,
+} as any)
+const AppPProjectIdSearchPerformanceRoute =
+  AppPProjectIdSearchPerformanceRouteImport.update({
     id: '/search-performance',
     path: '/search-performance',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
+    getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
-const ProjectPProjectIdSavedRoute = ProjectPProjectIdSavedRouteImport.update({
+const AppPProjectIdSavedRoute = AppPProjectIdSavedRouteImport.update({
   id: '/saved',
   path: '/saved',
-  getParentRoute: () => ProjectPProjectIdRouteRoute,
+  getParentRoute: () => AppPProjectIdRouteRoute,
 } as any)
-const ProjectPProjectIdSamRoute = ProjectPProjectIdSamRouteImport.update({
+const AppPProjectIdSamRoute = AppPProjectIdSamRouteImport.update({
   id: '/sam',
   path: '/sam',
-  getParentRoute: () => ProjectPProjectIdRouteRoute,
+  getParentRoute: () => AppPProjectIdRouteRoute,
 } as any)
-const ProjectPProjectIdRankTrackingRoute =
-  ProjectPProjectIdRankTrackingRouteImport.update({
+const AppPProjectIdRankTrackingRoute =
+  AppPProjectIdRankTrackingRouteImport.update({
     id: '/rank-tracking',
     path: '/rank-tracking',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
+    getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
-const ProjectPProjectIdPromptExplorerRoute =
-  ProjectPProjectIdPromptExplorerRouteImport.update({
+const AppPProjectIdPromptExplorerRoute =
+  AppPProjectIdPromptExplorerRouteImport.update({
     id: '/prompt-explorer',
     path: '/prompt-explorer',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
+    getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
-const ProjectPProjectIdKeywordsRoute =
-  ProjectPProjectIdKeywordsRouteImport.update({
-    id: '/keywords',
-    path: '/keywords',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
-  } as any)
-const ProjectPProjectIdDomainRoute = ProjectPProjectIdDomainRouteImport.update({
+const AppPProjectIdLocalSeoRoute = AppPProjectIdLocalSeoRouteImport.update({
+  id: '/local-seo',
+  path: '/local-seo',
+  getParentRoute: () => AppPProjectIdRouteRoute,
+} as any)
+const AppPProjectIdKeywordsRoute = AppPProjectIdKeywordsRouteImport.update({
+  id: '/keywords',
+  path: '/keywords',
+  getParentRoute: () => AppPProjectIdRouteRoute,
+} as any)
+const AppPProjectIdDomainRoute = AppPProjectIdDomainRouteImport.update({
   id: '/domain',
   path: '/domain',
-  getParentRoute: () => ProjectPProjectIdRouteRoute,
+  getParentRoute: () => AppPProjectIdRouteRoute,
 } as any)
-const ProjectPProjectIdContextRoute =
-  ProjectPProjectIdContextRouteImport.update({
-    id: '/context',
-    path: '/context',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
-  } as any)
-const ProjectPProjectIdBrandLookupRoute =
-  ProjectPProjectIdBrandLookupRouteImport.update({
+const AppPProjectIdContextRoute = AppPProjectIdContextRouteImport.update({
+  id: '/context',
+  path: '/context',
+  getParentRoute: () => AppPProjectIdRouteRoute,
+} as any)
+const AppPProjectIdBrandLookupRoute =
+  AppPProjectIdBrandLookupRouteImport.update({
     id: '/brand-lookup',
     path: '/brand-lookup',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
+    getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
-const ProjectPProjectIdBacklinksRoute =
-  ProjectPProjectIdBacklinksRouteImport.update({
-    id: '/backlinks',
-    path: '/backlinks',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
-  } as any)
-const ProjectPProjectIdAuditRoute = ProjectPProjectIdAuditRouteImport.update({
-  id: '/audit',
-  path: '/audit',
-  getParentRoute: () => ProjectPProjectIdRouteRoute,
+const AppPProjectIdBacklinksRoute = AppPProjectIdBacklinksRouteImport.update({
+  id: '/backlinks',
+  path: '/backlinks',
+  getParentRoute: () => AppPProjectIdRouteRoute,
 } as any)
-const ProjectPProjectIdSettingsIndexRoute =
-  ProjectPProjectIdSettingsIndexRouteImport.update({
+const AppPProjectIdAiVisibilityRoute =
+  AppPProjectIdAiVisibilityRouteImport.update({
+    id: '/ai-visibility',
+    path: '/ai-visibility',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
+const AppPProjectIdSettingsIndexRoute =
+  AppPProjectIdSettingsIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => ProjectPProjectIdSettingsRoute,
+    getParentRoute: () => AppPProjectIdSettingsRoute,
   } as any)
-const ProjectPProjectIdReportsIndexRoute =
-  ProjectPProjectIdReportsIndexRouteImport.update({
+const AppPProjectIdReportsIndexRoute =
+  AppPProjectIdReportsIndexRouteImport.update({
     id: '/reports/',
     path: '/reports/',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
+    getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
-const ProjectPProjectIdRankTrackingIndexRoute =
-  ProjectPProjectIdRankTrackingIndexRouteImport.update({
+const AppPProjectIdRankTrackingIndexRoute =
+  AppPProjectIdRankTrackingIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => ProjectPProjectIdRankTrackingRoute,
+    getParentRoute: () => AppPProjectIdRankTrackingRoute,
   } as any)
-const ProjectPProjectIdAuditIndexRoute =
-  ProjectPProjectIdAuditIndexRouteImport.update({
+const AppPProjectIdLocalSeoIndexRoute =
+  AppPProjectIdLocalSeoIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => ProjectPProjectIdAuditRoute,
+    getParentRoute: () => AppPProjectIdLocalSeoRoute,
   } as any)
-const ProjectPProjectIdSettingsIntegrationsRoute =
-  ProjectPProjectIdSettingsIntegrationsRouteImport.update({
+const AppPProjectIdAuditIndexRoute = AppPProjectIdAuditIndexRouteImport.update({
+  id: '/audit/',
+  path: '/audit/',
+  getParentRoute: () => AppPProjectIdRouteRoute,
+} as any)
+const AppPProjectIdAiVisibilityIndexRoute =
+  AppPProjectIdAiVisibilityIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AppPProjectIdAiVisibilityRoute,
+  } as any)
+const ReportMapGrantZXYRoute = ReportMapGrantZXYRouteImport.update({
+  id: '/report-map/$grant/$z/$x/$y',
+  path: '/report-map/$grant/$z/$x/$y',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppPProjectIdSettingsIntegrationsRoute =
+  AppPProjectIdSettingsIntegrationsRouteImport.update({
     id: '/integrations',
     path: '/integrations',
-    getParentRoute: () => ProjectPProjectIdSettingsRoute,
+    getParentRoute: () => AppPProjectIdSettingsRoute,
   } as any)
-const ProjectPProjectIdSettingsContextRoute =
-  ProjectPProjectIdSettingsContextRouteImport.update({
+const AppPProjectIdSettingsContextRoute =
+  AppPProjectIdSettingsContextRouteImport.update({
     id: '/context',
     path: '/context',
-    getParentRoute: () => ProjectPProjectIdSettingsRoute,
+    getParentRoute: () => AppPProjectIdSettingsRoute,
   } as any)
-const ProjectPProjectIdReportsTemplatesRoute =
-  ProjectPProjectIdReportsTemplatesRouteImport.update({
+const AppPProjectIdReportsTemplatesRoute =
+  AppPProjectIdReportsTemplatesRouteImport.update({
     id: '/reports/templates',
     path: '/reports/templates',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
+    getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
-const ProjectPProjectIdReportsReportIdRoute =
-  ProjectPProjectIdReportsReportIdRouteImport.update({
+const AppPProjectIdReportsReportIdRoute =
+  AppPProjectIdReportsReportIdRouteImport.update({
     id: '/reports/$reportId',
     path: '/reports/$reportId',
-    getParentRoute: () => ProjectPProjectIdRouteRoute,
+    getParentRoute: () => AppPProjectIdRouteRoute,
   } as any)
-const ProjectPProjectIdRankTrackingConfigIdRoute =
-  ProjectPProjectIdRankTrackingConfigIdRouteImport.update({
+const AppPProjectIdRankTrackingConfigIdRoute =
+  AppPProjectIdRankTrackingConfigIdRouteImport.update({
     id: '/$configId',
     path: '/$configId',
-    getParentRoute: () => ProjectPProjectIdRankTrackingRoute,
+    getParentRoute: () => AppPProjectIdRankTrackingRoute,
   } as any)
-const ProjectPProjectIdAuditIssuesResultIdRoute =
-  ProjectPProjectIdAuditIssuesResultIdRouteImport.update({
-    id: '/issues/$resultId',
-    path: '/issues/$resultId',
-    getParentRoute: () => ProjectPProjectIdAuditRoute,
+const AppPProjectIdLocalSeoTrackerIdRoute =
+  AppPProjectIdLocalSeoTrackerIdRouteImport.update({
+    id: '/$trackerId',
+    path: '/$trackerId',
+    getParentRoute: () => AppPProjectIdLocalSeoRoute,
+  } as any)
+const AppPProjectIdAiVisibilityResearchRoute =
+  AppPProjectIdAiVisibilityResearchRouteImport.update({
+    id: '/research',
+    path: '/research',
+    getParentRoute: () => AppPProjectIdAiVisibilityRoute,
+  } as any)
+const AppPProjectIdAuditIssuesResultIdRoute =
+  AppPProjectIdAuditIssuesResultIdRouteImport.update({
+    id: '/audit/issues/$resultId',
+    path: '/audit/issues/$resultId',
+    getParentRoute: () => AppPProjectIdRouteRoute,
+  } as any)
+const AppPProjectIdAiVisibilityPromptsPromptIdRoute =
+  AppPProjectIdAiVisibilityPromptsPromptIdRouteImport.update({
+    id: '/prompts/$promptId',
+    path: '/prompts/$promptId',
+    getParentRoute: () => AppPProjectIdAiVisibilityRoute,
+  } as any)
+const ApiLocalSeoMapsProjectIdZXYRoute =
+  ApiLocalSeoMapsProjectIdZXYRouteImport.update({
+    id: '/api/local-seo/maps/$projectId/$z/$x/$y',
+    path: '/api/local-seo/maps/$projectId/$z/$x/$y',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/auth-error': typeof AuthErrorRoute
+  '/connect': typeof ConnectRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/.well-known/http-message-signatures-directory': typeof Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/ai': typeof AppAiRoute
   '/billing': typeof AppBillingRoute
   '/projects': typeof AppProjectsRoute
   '/settings': typeof AppSettingsRouteWithChildren
   '/support': typeof AppSupportRoute
-  '/team': typeof AppTeamRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/oauth-consent': typeof AuthenticatedOauthConsentRoute
   '/subscribe': typeof AuthenticatedSubscribeRoute
   '/accept-invitation/$id': typeof AcceptInvitationIdRoute
+  '/api/csp-report': typeof ApiCspReportRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/privacy-region': typeof ApiPrivacyRegionRoute
+  '/api/sign-up-status': typeof ApiSignUpStatusRoute
   '/r/$reportId': typeof RReportIdRoute
-  '/p/$projectId': typeof ProjectPProjectIdRouteRouteWithChildren
+  '/stripe-projects/login': typeof StripeProjectsLoginRoute
+  '/p/$projectId': typeof AppPProjectIdRouteRouteWithChildren
+  '/billing/fix-payment': typeof AppBillingFixPaymentRoute
   '/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
+  '/e/$token/$widget': typeof ETokenWidgetRoute
+  '/e/$token/data': typeof ETokenDataRoute
+  '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
   '/s/$token/og.png': typeof STokenOgDotpngRoute
   '/s/$token/raw': typeof STokenRawRoute
   '/settings/': typeof AppSettingsIndexRoute
   '/onboarding/': typeof AuthenticatedOnboardingIndexRoute
+  '/e/$token/': typeof ETokenIndexRoute
   '/s/$token/': typeof STokenIndexRoute
-  '/p/$projectId/audit': typeof ProjectPProjectIdAuditRouteWithChildren
-  '/p/$projectId/backlinks': typeof ProjectPProjectIdBacklinksRoute
-  '/p/$projectId/brand-lookup': typeof ProjectPProjectIdBrandLookupRoute
-  '/p/$projectId/context': typeof ProjectPProjectIdContextRoute
-  '/p/$projectId/domain': typeof ProjectPProjectIdDomainRoute
-  '/p/$projectId/keywords': typeof ProjectPProjectIdKeywordsRoute
-  '/p/$projectId/prompt-explorer': typeof ProjectPProjectIdPromptExplorerRoute
-  '/p/$projectId/rank-tracking': typeof ProjectPProjectIdRankTrackingRouteWithChildren
-  '/p/$projectId/sam': typeof ProjectPProjectIdSamRoute
-  '/p/$projectId/saved': typeof ProjectPProjectIdSavedRoute
-  '/p/$projectId/search-performance': typeof ProjectPProjectIdSearchPerformanceRoute
-  '/p/$projectId/settings': typeof ProjectPProjectIdSettingsRouteWithChildren
+  '/p/$projectId/ai-visibility': typeof AppPProjectIdAiVisibilityRouteWithChildren
+  '/p/$projectId/backlinks': typeof AppPProjectIdBacklinksRoute
+  '/p/$projectId/brand-lookup': typeof AppPProjectIdBrandLookupRoute
+  '/p/$projectId/context': typeof AppPProjectIdContextRoute
+  '/p/$projectId/domain': typeof AppPProjectIdDomainRoute
+  '/p/$projectId/keywords': typeof AppPProjectIdKeywordsRoute
+  '/p/$projectId/local-seo': typeof AppPProjectIdLocalSeoRouteWithChildren
+  '/p/$projectId/prompt-explorer': typeof AppPProjectIdPromptExplorerRoute
+  '/p/$projectId/rank-tracking': typeof AppPProjectIdRankTrackingRouteWithChildren
+  '/p/$projectId/sam': typeof AppPProjectIdSamRoute
+  '/p/$projectId/saved': typeof AppPProjectIdSavedRoute
+  '/p/$projectId/search-performance': typeof AppPProjectIdSearchPerformanceRoute
+  '/p/$projectId/settings': typeof AppPProjectIdSettingsRouteWithChildren
   '/api/ga4/oauth/callback': typeof ApiGa4OauthCallbackRoute
   '/api/gsc/oauth/callback': typeof ApiGscOauthCallbackRoute
-  '/p/$projectId/': typeof ProjectPProjectIdIndexRoute
-  '/p/$projectId/rank-tracking/$configId': typeof ProjectPProjectIdRankTrackingConfigIdRoute
-  '/p/$projectId/reports/$reportId': typeof ProjectPProjectIdReportsReportIdRoute
-  '/p/$projectId/reports/templates': typeof ProjectPProjectIdReportsTemplatesRoute
-  '/p/$projectId/settings/context': typeof ProjectPProjectIdSettingsContextRoute
-  '/p/$projectId/settings/integrations': typeof ProjectPProjectIdSettingsIntegrationsRoute
-  '/p/$projectId/audit/': typeof ProjectPProjectIdAuditIndexRoute
-  '/p/$projectId/rank-tracking/': typeof ProjectPProjectIdRankTrackingIndexRoute
-  '/p/$projectId/reports/': typeof ProjectPProjectIdReportsIndexRoute
-  '/p/$projectId/settings/': typeof ProjectPProjectIdSettingsIndexRoute
-  '/p/$projectId/audit/issues/$resultId': typeof ProjectPProjectIdAuditIssuesResultIdRoute
+  '/p/$projectId/': typeof AppPProjectIdIndexRoute
+  '/p/$projectId/ai-visibility/research': typeof AppPProjectIdAiVisibilityResearchRoute
+  '/p/$projectId/local-seo/$trackerId': typeof AppPProjectIdLocalSeoTrackerIdRoute
+  '/p/$projectId/rank-tracking/$configId': typeof AppPProjectIdRankTrackingConfigIdRoute
+  '/p/$projectId/reports/$reportId': typeof AppPProjectIdReportsReportIdRoute
+  '/p/$projectId/reports/templates': typeof AppPProjectIdReportsTemplatesRoute
+  '/p/$projectId/settings/context': typeof AppPProjectIdSettingsContextRoute
+  '/p/$projectId/settings/integrations': typeof AppPProjectIdSettingsIntegrationsRoute
+  '/report-map/$grant/$z/$x/$y': typeof ReportMapGrantZXYRoute
+  '/p/$projectId/ai-visibility/': typeof AppPProjectIdAiVisibilityIndexRoute
+  '/p/$projectId/audit/': typeof AppPProjectIdAuditIndexRoute
+  '/p/$projectId/local-seo/': typeof AppPProjectIdLocalSeoIndexRoute
+  '/p/$projectId/rank-tracking/': typeof AppPProjectIdRankTrackingIndexRoute
+  '/p/$projectId/reports/': typeof AppPProjectIdReportsIndexRoute
+  '/p/$projectId/settings/': typeof AppPProjectIdSettingsIndexRoute
+  '/p/$projectId/ai-visibility/prompts/$promptId': typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
+  '/p/$projectId/audit/issues/$resultId': typeof AppPProjectIdAuditIssuesResultIdRoute
+  '/api/local-seo/maps/$projectId/$z/$x/$y': typeof ApiLocalSeoMapsProjectIdZXYRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/auth-error': typeof AuthErrorRoute
+  '/connect': typeof ConnectRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/.well-known/http-message-signatures-directory': typeof Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/ai': typeof AppAiRoute
   '/billing': typeof AppBillingRoute
   '/projects': typeof AppProjectsRoute
   '/support': typeof AppSupportRoute
-  '/team': typeof AppTeamRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
   '/oauth-consent': typeof AuthenticatedOauthConsentRoute
   '/subscribe': typeof AuthenticatedSubscribeRoute
   '/accept-invitation/$id': typeof AcceptInvitationIdRoute
+  '/api/csp-report': typeof ApiCspReportRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/privacy-region': typeof ApiPrivacyRegionRoute
+  '/api/sign-up-status': typeof ApiSignUpStatusRoute
   '/r/$reportId': typeof RReportIdRoute
+  '/stripe-projects/login': typeof StripeProjectsLoginRoute
+  '/billing/fix-payment': typeof AppBillingFixPaymentRoute
   '/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/settings/organization': typeof AppSettingsOrganizationRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
+  '/e/$token/$widget': typeof ETokenWidgetRoute
+  '/e/$token/data': typeof ETokenDataRoute
+  '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
   '/s/$token/og.png': typeof STokenOgDotpngRoute
   '/s/$token/raw': typeof STokenRawRoute
   '/settings': typeof AppSettingsIndexRoute
   '/onboarding': typeof AuthenticatedOnboardingIndexRoute
+  '/e/$token': typeof ETokenIndexRoute
   '/s/$token': typeof STokenIndexRoute
-  '/p/$projectId/backlinks': typeof ProjectPProjectIdBacklinksRoute
-  '/p/$projectId/brand-lookup': typeof ProjectPProjectIdBrandLookupRoute
-  '/p/$projectId/context': typeof ProjectPProjectIdContextRoute
-  '/p/$projectId/domain': typeof ProjectPProjectIdDomainRoute
-  '/p/$projectId/keywords': typeof ProjectPProjectIdKeywordsRoute
-  '/p/$projectId/prompt-explorer': typeof ProjectPProjectIdPromptExplorerRoute
-  '/p/$projectId/sam': typeof ProjectPProjectIdSamRoute
-  '/p/$projectId/saved': typeof ProjectPProjectIdSavedRoute
-  '/p/$projectId/search-performance': typeof ProjectPProjectIdSearchPerformanceRoute
+  '/p/$projectId/backlinks': typeof AppPProjectIdBacklinksRoute
+  '/p/$projectId/brand-lookup': typeof AppPProjectIdBrandLookupRoute
+  '/p/$projectId/context': typeof AppPProjectIdContextRoute
+  '/p/$projectId/domain': typeof AppPProjectIdDomainRoute
+  '/p/$projectId/keywords': typeof AppPProjectIdKeywordsRoute
+  '/p/$projectId/prompt-explorer': typeof AppPProjectIdPromptExplorerRoute
+  '/p/$projectId/sam': typeof AppPProjectIdSamRoute
+  '/p/$projectId/saved': typeof AppPProjectIdSavedRoute
+  '/p/$projectId/search-performance': typeof AppPProjectIdSearchPerformanceRoute
   '/api/ga4/oauth/callback': typeof ApiGa4OauthCallbackRoute
   '/api/gsc/oauth/callback': typeof ApiGscOauthCallbackRoute
-  '/p/$projectId': typeof ProjectPProjectIdIndexRoute
-  '/p/$projectId/rank-tracking/$configId': typeof ProjectPProjectIdRankTrackingConfigIdRoute
-  '/p/$projectId/reports/$reportId': typeof ProjectPProjectIdReportsReportIdRoute
-  '/p/$projectId/reports/templates': typeof ProjectPProjectIdReportsTemplatesRoute
-  '/p/$projectId/settings/context': typeof ProjectPProjectIdSettingsContextRoute
-  '/p/$projectId/settings/integrations': typeof ProjectPProjectIdSettingsIntegrationsRoute
-  '/p/$projectId/audit': typeof ProjectPProjectIdAuditIndexRoute
-  '/p/$projectId/rank-tracking': typeof ProjectPProjectIdRankTrackingIndexRoute
-  '/p/$projectId/reports': typeof ProjectPProjectIdReportsIndexRoute
-  '/p/$projectId/settings': typeof ProjectPProjectIdSettingsIndexRoute
-  '/p/$projectId/audit/issues/$resultId': typeof ProjectPProjectIdAuditIssuesResultIdRoute
+  '/p/$projectId': typeof AppPProjectIdIndexRoute
+  '/p/$projectId/ai-visibility/research': typeof AppPProjectIdAiVisibilityResearchRoute
+  '/p/$projectId/local-seo/$trackerId': typeof AppPProjectIdLocalSeoTrackerIdRoute
+  '/p/$projectId/rank-tracking/$configId': typeof AppPProjectIdRankTrackingConfigIdRoute
+  '/p/$projectId/reports/$reportId': typeof AppPProjectIdReportsReportIdRoute
+  '/p/$projectId/reports/templates': typeof AppPProjectIdReportsTemplatesRoute
+  '/p/$projectId/settings/context': typeof AppPProjectIdSettingsContextRoute
+  '/p/$projectId/settings/integrations': typeof AppPProjectIdSettingsIntegrationsRoute
+  '/report-map/$grant/$z/$x/$y': typeof ReportMapGrantZXYRoute
+  '/p/$projectId/ai-visibility': typeof AppPProjectIdAiVisibilityIndexRoute
+  '/p/$projectId/audit': typeof AppPProjectIdAuditIndexRoute
+  '/p/$projectId/local-seo': typeof AppPProjectIdLocalSeoIndexRoute
+  '/p/$projectId/rank-tracking': typeof AppPProjectIdRankTrackingIndexRoute
+  '/p/$projectId/reports': typeof AppPProjectIdReportsIndexRoute
+  '/p/$projectId/settings': typeof AppPProjectIdSettingsIndexRoute
+  '/p/$projectId/ai-visibility/prompts/$promptId': typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
+  '/p/$projectId/audit/issues/$resultId': typeof AppPProjectIdAuditIssuesResultIdRoute
+  '/api/local-seo/maps/$projectId/$z/$x/$y': typeof ApiLocalSeoMapsProjectIdZXYRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteRouteWithChildren
-  '/_project': typeof ProjectRouteRouteWithChildren
   '/_auth': typeof AuthRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/auth-error': typeof AuthErrorRoute
+  '/connect': typeof ConnectRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
+  '/.well-known/http-message-signatures-directory': typeof Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute
   '/.well-known/openai-apps-challenge': typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   '/_app/ai': typeof AppAiRoute
   '/_app/billing': typeof AppBillingRoute
   '/_app/projects': typeof AppProjectsRoute
   '/_app/settings': typeof AppSettingsRouteWithChildren
   '/_app/support': typeof AppSupportRoute
-  '/_app/team': typeof AppTeamRoute
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
   '/_authenticated/oauth-consent': typeof AuthenticatedOauthConsentRoute
   '/_authenticated/subscribe': typeof AuthenticatedSubscribeRoute
   '/accept-invitation/$id': typeof AcceptInvitationIdRoute
+  '/api/csp-report': typeof ApiCspReportRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/privacy-region': typeof ApiPrivacyRegionRoute
+  '/api/sign-up-status': typeof ApiSignUpStatusRoute
   '/r/$reportId': typeof RReportIdRoute
+  '/stripe-projects/login': typeof StripeProjectsLoginRoute
   '/_app/': typeof AppIndexRoute
-  '/_project/p/$projectId': typeof ProjectPProjectIdRouteRouteWithChildren
+  '/_app/p/$projectId': typeof AppPProjectIdRouteRouteWithChildren
+  '/_app/billing_/fix-payment': typeof AppBillingFixPaymentRoute
   '/_app/help/dataforseo-api-key': typeof AppHelpDataforseoApiKeyRoute
   '/_app/help/openrouter-api-key': typeof AppHelpOpenrouterApiKeyRoute
   '/_app/settings/organization': typeof AppSettingsOrganizationRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/autumn/$': typeof ApiAutumnSplatRoute
+  '/e/$token/$widget': typeof ETokenWidgetRoute
+  '/e/$token/data': typeof ETokenDataRoute
+  '/report-map/$grant/copyright': typeof ReportMapGrantCopyrightRoute
   '/s/$token/og.png': typeof STokenOgDotpngRoute
   '/s/$token/raw': typeof STokenRawRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
   '/_authenticated/onboarding/': typeof AuthenticatedOnboardingIndexRoute
+  '/e/$token/': typeof ETokenIndexRoute
   '/s/$token/': typeof STokenIndexRoute
-  '/_project/p/$projectId/audit': typeof ProjectPProjectIdAuditRouteWithChildren
-  '/_project/p/$projectId/backlinks': typeof ProjectPProjectIdBacklinksRoute
-  '/_project/p/$projectId/brand-lookup': typeof ProjectPProjectIdBrandLookupRoute
-  '/_project/p/$projectId/context': typeof ProjectPProjectIdContextRoute
-  '/_project/p/$projectId/domain': typeof ProjectPProjectIdDomainRoute
-  '/_project/p/$projectId/keywords': typeof ProjectPProjectIdKeywordsRoute
-  '/_project/p/$projectId/prompt-explorer': typeof ProjectPProjectIdPromptExplorerRoute
-  '/_project/p/$projectId/rank-tracking': typeof ProjectPProjectIdRankTrackingRouteWithChildren
-  '/_project/p/$projectId/sam': typeof ProjectPProjectIdSamRoute
-  '/_project/p/$projectId/saved': typeof ProjectPProjectIdSavedRoute
-  '/_project/p/$projectId/search-performance': typeof ProjectPProjectIdSearchPerformanceRoute
-  '/_project/p/$projectId/settings': typeof ProjectPProjectIdSettingsRouteWithChildren
+  '/_app/p/$projectId/ai-visibility': typeof AppPProjectIdAiVisibilityRouteWithChildren
+  '/_app/p/$projectId/backlinks': typeof AppPProjectIdBacklinksRoute
+  '/_app/p/$projectId/brand-lookup': typeof AppPProjectIdBrandLookupRoute
+  '/_app/p/$projectId/context': typeof AppPProjectIdContextRoute
+  '/_app/p/$projectId/domain': typeof AppPProjectIdDomainRoute
+  '/_app/p/$projectId/keywords': typeof AppPProjectIdKeywordsRoute
+  '/_app/p/$projectId/local-seo': typeof AppPProjectIdLocalSeoRouteWithChildren
+  '/_app/p/$projectId/prompt-explorer': typeof AppPProjectIdPromptExplorerRoute
+  '/_app/p/$projectId/rank-tracking': typeof AppPProjectIdRankTrackingRouteWithChildren
+  '/_app/p/$projectId/sam': typeof AppPProjectIdSamRoute
+  '/_app/p/$projectId/saved': typeof AppPProjectIdSavedRoute
+  '/_app/p/$projectId/search-performance': typeof AppPProjectIdSearchPerformanceRoute
+  '/_app/p/$projectId/settings': typeof AppPProjectIdSettingsRouteWithChildren
   '/api/ga4/oauth/callback': typeof ApiGa4OauthCallbackRoute
   '/api/gsc/oauth/callback': typeof ApiGscOauthCallbackRoute
-  '/_project/p/$projectId/': typeof ProjectPProjectIdIndexRoute
-  '/_project/p/$projectId/rank-tracking/$configId': typeof ProjectPProjectIdRankTrackingConfigIdRoute
-  '/_project/p/$projectId/reports/$reportId': typeof ProjectPProjectIdReportsReportIdRoute
-  '/_project/p/$projectId/reports/templates': typeof ProjectPProjectIdReportsTemplatesRoute
-  '/_project/p/$projectId/settings/context': typeof ProjectPProjectIdSettingsContextRoute
-  '/_project/p/$projectId/settings/integrations': typeof ProjectPProjectIdSettingsIntegrationsRoute
-  '/_project/p/$projectId/audit/': typeof ProjectPProjectIdAuditIndexRoute
-  '/_project/p/$projectId/rank-tracking/': typeof ProjectPProjectIdRankTrackingIndexRoute
-  '/_project/p/$projectId/reports/': typeof ProjectPProjectIdReportsIndexRoute
-  '/_project/p/$projectId/settings/': typeof ProjectPProjectIdSettingsIndexRoute
-  '/_project/p/$projectId/audit/issues/$resultId': typeof ProjectPProjectIdAuditIssuesResultIdRoute
+  '/_app/p/$projectId/': typeof AppPProjectIdIndexRoute
+  '/_app/p/$projectId/ai-visibility/research': typeof AppPProjectIdAiVisibilityResearchRoute
+  '/_app/p/$projectId/local-seo/$trackerId': typeof AppPProjectIdLocalSeoTrackerIdRoute
+  '/_app/p/$projectId/rank-tracking/$configId': typeof AppPProjectIdRankTrackingConfigIdRoute
+  '/_app/p/$projectId/reports/$reportId': typeof AppPProjectIdReportsReportIdRoute
+  '/_app/p/$projectId/reports/templates': typeof AppPProjectIdReportsTemplatesRoute
+  '/_app/p/$projectId/settings/context': typeof AppPProjectIdSettingsContextRoute
+  '/_app/p/$projectId/settings/integrations': typeof AppPProjectIdSettingsIntegrationsRoute
+  '/report-map/$grant/$z/$x/$y': typeof ReportMapGrantZXYRoute
+  '/_app/p/$projectId/ai-visibility/': typeof AppPProjectIdAiVisibilityIndexRoute
+  '/_app/p/$projectId/audit/': typeof AppPProjectIdAuditIndexRoute
+  '/_app/p/$projectId/local-seo/': typeof AppPProjectIdLocalSeoIndexRoute
+  '/_app/p/$projectId/rank-tracking/': typeof AppPProjectIdRankTrackingIndexRoute
+  '/_app/p/$projectId/reports/': typeof AppPProjectIdReportsIndexRoute
+  '/_app/p/$projectId/settings/': typeof AppPProjectIdSettingsIndexRoute
+  '/_app/p/$projectId/ai-visibility/prompts/$promptId': typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
+  '/_app/p/$projectId/audit/issues/$resultId': typeof AppPProjectIdAuditIssuesResultIdRoute
+  '/api/local-seo/maps/$projectId/$z/$x/$y': typeof ApiLocalSeoMapsProjectIdZXYRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/auth-error'
+    | '/connect'
     | '/forgot-password'
     | '/reset-password'
     | '/verify-email'
+    | '/.well-known/http-message-signatures-directory'
     | '/.well-known/openai-apps-challenge'
     | '/ai'
     | '/billing'
     | '/projects'
     | '/settings'
     | '/support'
-    | '/team'
     | '/sign-in'
     | '/sign-up'
     | '/oauth-consent'
     | '/subscribe'
     | '/accept-invitation/$id'
+    | '/api/csp-report'
     | '/api/health'
+    | '/api/privacy-region'
+    | '/api/sign-up-status'
     | '/r/$reportId'
+    | '/stripe-projects/login'
     | '/p/$projectId'
+    | '/billing/fix-payment'
     | '/help/dataforseo-api-key'
     | '/help/openrouter-api-key'
     | '/settings/organization'
     | '/api/auth/$'
     | '/api/autumn/$'
+    | '/e/$token/$widget'
+    | '/e/$token/data'
+    | '/report-map/$grant/copyright'
     | '/s/$token/og.png'
     | '/s/$token/raw'
     | '/settings/'
     | '/onboarding/'
+    | '/e/$token/'
     | '/s/$token/'
-    | '/p/$projectId/audit'
+    | '/p/$projectId/ai-visibility'
     | '/p/$projectId/backlinks'
     | '/p/$projectId/brand-lookup'
     | '/p/$projectId/context'
     | '/p/$projectId/domain'
     | '/p/$projectId/keywords'
+    | '/p/$projectId/local-seo'
     | '/p/$projectId/prompt-explorer'
     | '/p/$projectId/rank-tracking'
     | '/p/$projectId/sam'
@@ -601,45 +770,62 @@ export interface FileRouteTypes {
     | '/api/ga4/oauth/callback'
     | '/api/gsc/oauth/callback'
     | '/p/$projectId/'
+    | '/p/$projectId/ai-visibility/research'
+    | '/p/$projectId/local-seo/$trackerId'
     | '/p/$projectId/rank-tracking/$configId'
     | '/p/$projectId/reports/$reportId'
     | '/p/$projectId/reports/templates'
     | '/p/$projectId/settings/context'
     | '/p/$projectId/settings/integrations'
+    | '/report-map/$grant/$z/$x/$y'
+    | '/p/$projectId/ai-visibility/'
     | '/p/$projectId/audit/'
+    | '/p/$projectId/local-seo/'
     | '/p/$projectId/rank-tracking/'
     | '/p/$projectId/reports/'
     | '/p/$projectId/settings/'
+    | '/p/$projectId/ai-visibility/prompts/$promptId'
     | '/p/$projectId/audit/issues/$resultId'
+    | '/api/local-seo/maps/$projectId/$z/$x/$y'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth-error'
+    | '/connect'
     | '/forgot-password'
     | '/reset-password'
     | '/verify-email'
+    | '/.well-known/http-message-signatures-directory'
     | '/.well-known/openai-apps-challenge'
     | '/ai'
     | '/billing'
     | '/projects'
     | '/support'
-    | '/team'
     | '/sign-in'
     | '/sign-up'
     | '/oauth-consent'
     | '/subscribe'
     | '/accept-invitation/$id'
+    | '/api/csp-report'
     | '/api/health'
+    | '/api/privacy-region'
+    | '/api/sign-up-status'
     | '/r/$reportId'
+    | '/stripe-projects/login'
+    | '/billing/fix-payment'
     | '/help/dataforseo-api-key'
     | '/help/openrouter-api-key'
     | '/settings/organization'
     | '/api/auth/$'
     | '/api/autumn/$'
+    | '/e/$token/$widget'
+    | '/e/$token/data'
+    | '/report-map/$grant/copyright'
     | '/s/$token/og.png'
     | '/s/$token/raw'
     | '/settings'
     | '/onboarding'
+    | '/e/$token'
     | '/s/$token'
     | '/p/$projectId/backlinks'
     | '/p/$projectId/brand-lookup'
@@ -653,99 +839,134 @@ export interface FileRouteTypes {
     | '/api/ga4/oauth/callback'
     | '/api/gsc/oauth/callback'
     | '/p/$projectId'
+    | '/p/$projectId/ai-visibility/research'
+    | '/p/$projectId/local-seo/$trackerId'
     | '/p/$projectId/rank-tracking/$configId'
     | '/p/$projectId/reports/$reportId'
     | '/p/$projectId/reports/templates'
     | '/p/$projectId/settings/context'
     | '/p/$projectId/settings/integrations'
+    | '/report-map/$grant/$z/$x/$y'
+    | '/p/$projectId/ai-visibility'
     | '/p/$projectId/audit'
+    | '/p/$projectId/local-seo'
     | '/p/$projectId/rank-tracking'
     | '/p/$projectId/reports'
     | '/p/$projectId/settings'
+    | '/p/$projectId/ai-visibility/prompts/$promptId'
     | '/p/$projectId/audit/issues/$resultId'
+    | '/api/local-seo/maps/$projectId/$z/$x/$y'
   id:
     | '__root__'
     | '/_app'
-    | '/_project'
     | '/_auth'
     | '/_authenticated'
     | '/auth-error'
+    | '/connect'
     | '/forgot-password'
     | '/reset-password'
     | '/verify-email'
+    | '/.well-known/http-message-signatures-directory'
     | '/.well-known/openai-apps-challenge'
     | '/_app/ai'
     | '/_app/billing'
     | '/_app/projects'
     | '/_app/settings'
     | '/_app/support'
-    | '/_app/team'
     | '/_auth/sign-in'
     | '/_auth/sign-up'
     | '/_authenticated/oauth-consent'
     | '/_authenticated/subscribe'
     | '/accept-invitation/$id'
+    | '/api/csp-report'
     | '/api/health'
+    | '/api/privacy-region'
+    | '/api/sign-up-status'
     | '/r/$reportId'
+    | '/stripe-projects/login'
     | '/_app/'
-    | '/_project/p/$projectId'
+    | '/_app/p/$projectId'
+    | '/_app/billing_/fix-payment'
     | '/_app/help/dataforseo-api-key'
     | '/_app/help/openrouter-api-key'
     | '/_app/settings/organization'
     | '/api/auth/$'
     | '/api/autumn/$'
+    | '/e/$token/$widget'
+    | '/e/$token/data'
+    | '/report-map/$grant/copyright'
     | '/s/$token/og.png'
     | '/s/$token/raw'
     | '/_app/settings/'
     | '/_authenticated/onboarding/'
+    | '/e/$token/'
     | '/s/$token/'
-    | '/_project/p/$projectId/audit'
-    | '/_project/p/$projectId/backlinks'
-    | '/_project/p/$projectId/brand-lookup'
-    | '/_project/p/$projectId/context'
-    | '/_project/p/$projectId/domain'
-    | '/_project/p/$projectId/keywords'
-    | '/_project/p/$projectId/prompt-explorer'
-    | '/_project/p/$projectId/rank-tracking'
-    | '/_project/p/$projectId/sam'
-    | '/_project/p/$projectId/saved'
-    | '/_project/p/$projectId/search-performance'
-    | '/_project/p/$projectId/settings'
+    | '/_app/p/$projectId/ai-visibility'
+    | '/_app/p/$projectId/backlinks'
+    | '/_app/p/$projectId/brand-lookup'
+    | '/_app/p/$projectId/context'
+    | '/_app/p/$projectId/domain'
+    | '/_app/p/$projectId/keywords'
+    | '/_app/p/$projectId/local-seo'
+    | '/_app/p/$projectId/prompt-explorer'
+    | '/_app/p/$projectId/rank-tracking'
+    | '/_app/p/$projectId/sam'
+    | '/_app/p/$projectId/saved'
+    | '/_app/p/$projectId/search-performance'
+    | '/_app/p/$projectId/settings'
     | '/api/ga4/oauth/callback'
     | '/api/gsc/oauth/callback'
-    | '/_project/p/$projectId/'
-    | '/_project/p/$projectId/rank-tracking/$configId'
-    | '/_project/p/$projectId/reports/$reportId'
-    | '/_project/p/$projectId/reports/templates'
-    | '/_project/p/$projectId/settings/context'
-    | '/_project/p/$projectId/settings/integrations'
-    | '/_project/p/$projectId/audit/'
-    | '/_project/p/$projectId/rank-tracking/'
-    | '/_project/p/$projectId/reports/'
-    | '/_project/p/$projectId/settings/'
-    | '/_project/p/$projectId/audit/issues/$resultId'
+    | '/_app/p/$projectId/'
+    | '/_app/p/$projectId/ai-visibility/research'
+    | '/_app/p/$projectId/local-seo/$trackerId'
+    | '/_app/p/$projectId/rank-tracking/$configId'
+    | '/_app/p/$projectId/reports/$reportId'
+    | '/_app/p/$projectId/reports/templates'
+    | '/_app/p/$projectId/settings/context'
+    | '/_app/p/$projectId/settings/integrations'
+    | '/report-map/$grant/$z/$x/$y'
+    | '/_app/p/$projectId/ai-visibility/'
+    | '/_app/p/$projectId/audit/'
+    | '/_app/p/$projectId/local-seo/'
+    | '/_app/p/$projectId/rank-tracking/'
+    | '/_app/p/$projectId/reports/'
+    | '/_app/p/$projectId/settings/'
+    | '/_app/p/$projectId/ai-visibility/prompts/$promptId'
+    | '/_app/p/$projectId/audit/issues/$resultId'
+    | '/api/local-seo/maps/$projectId/$z/$x/$y'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
-  ProjectRouteRoute: typeof ProjectRouteRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AuthErrorRoute: typeof AuthErrorRoute
+  ConnectRoute: typeof ConnectRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
+  Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute: typeof Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRoute
   AcceptInvitationIdRoute: typeof AcceptInvitationIdRoute
+  ApiCspReportRoute: typeof ApiCspReportRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiPrivacyRegionRoute: typeof ApiPrivacyRegionRoute
+  ApiSignUpStatusRoute: typeof ApiSignUpStatusRoute
   RReportIdRoute: typeof RReportIdRoute
+  StripeProjectsLoginRoute: typeof StripeProjectsLoginRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiAutumnSplatRoute: typeof ApiAutumnSplatRoute
+  ETokenWidgetRoute: typeof ETokenWidgetRoute
+  ETokenDataRoute: typeof ETokenDataRoute
+  ReportMapGrantCopyrightRoute: typeof ReportMapGrantCopyrightRoute
   STokenOgDotpngRoute: typeof STokenOgDotpngRoute
   STokenRawRoute: typeof STokenRawRoute
+  ETokenIndexRoute: typeof ETokenIndexRoute
   STokenIndexRoute: typeof STokenIndexRoute
   ApiGa4OauthCallbackRoute: typeof ApiGa4OauthCallbackRoute
   ApiGscOauthCallbackRoute: typeof ApiGscOauthCallbackRoute
+  ReportMapGrantZXYRoute: typeof ReportMapGrantZXYRoute
+  ApiLocalSeoMapsProjectIdZXYRoute: typeof ApiLocalSeoMapsProjectIdZXYRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -771,6 +992,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/connect': {
+      id: '/connect'
+      path: '/connect'
+      fullPath: '/connect'
+      preLoaderRoute: typeof ConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth-error': {
       id: '/auth-error'
       path: '/auth-error'
@@ -792,13 +1020,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_project': {
-      id: '/_project'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof ProjectRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_app': {
       id: '/_app'
       path: ''
@@ -813,6 +1034,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/stripe-projects/login': {
+      id: '/stripe-projects/login'
+      path: '/stripe-projects/login'
+      fullPath: '/stripe-projects/login'
+      preLoaderRoute: typeof StripeProjectsLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/r/$reportId': {
       id: '/r/$reportId'
       path: '/r/$reportId'
@@ -820,11 +1048,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RReportIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/sign-up-status': {
+      id: '/api/sign-up-status'
+      path: '/api/sign-up-status'
+      fullPath: '/api/sign-up-status'
+      preLoaderRoute: typeof ApiSignUpStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/privacy-region': {
+      id: '/api/privacy-region'
+      path: '/api/privacy-region'
+      fullPath: '/api/privacy-region'
+      preLoaderRoute: typeof ApiPrivacyRegionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
       fullPath: '/api/health'
       preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/csp-report': {
+      id: '/api/csp-report'
+      path: '/api/csp-report'
+      fullPath: '/api/csp-report'
+      preLoaderRoute: typeof ApiCspReportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/accept-invitation/$id': {
@@ -861,13 +1110,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/sign-in'
       preLoaderRoute: typeof AuthSignInRouteImport
       parentRoute: typeof AuthRoute
-    }
-    '/_app/team': {
-      id: '/_app/team'
-      path: '/team'
-      fullPath: '/team'
-      preLoaderRoute: typeof AppTeamRouteImport
-      parentRoute: typeof AppRouteRoute
     }
     '/_app/support': {
       id: '/_app/support'
@@ -911,11 +1153,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OpenaiAppsChallengeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/http-message-signatures-directory': {
+      id: '/.well-known/http-message-signatures-directory'
+      path: '/.well-known/http-message-signatures-directory'
+      fullPath: '/.well-known/http-message-signatures-directory'
+      preLoaderRoute: typeof Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/s/$token/': {
       id: '/s/$token/'
       path: '/s/$token'
       fullPath: '/s/$token/'
       preLoaderRoute: typeof STokenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e/$token/': {
+      id: '/e/$token/'
+      path: '/e/$token'
+      fullPath: '/e/$token/'
+      preLoaderRoute: typeof ETokenIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/onboarding/': {
@@ -944,6 +1200,27 @@ declare module '@tanstack/react-router' {
       path: '/s/$token/og.png'
       fullPath: '/s/$token/og.png'
       preLoaderRoute: typeof STokenOgDotpngRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report-map/$grant/copyright': {
+      id: '/report-map/$grant/copyright'
+      path: '/report-map/$grant/copyright'
+      fullPath: '/report-map/$grant/copyright'
+      preLoaderRoute: typeof ReportMapGrantCopyrightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e/$token/data': {
+      id: '/e/$token/data'
+      path: '/e/$token/data'
+      fullPath: '/e/$token/data'
+      preLoaderRoute: typeof ETokenDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e/$token/$widget': {
+      id: '/e/$token/$widget'
+      path: '/e/$token/$widget'
+      fullPath: '/e/$token/$widget'
+      preLoaderRoute: typeof ETokenWidgetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/autumn/$': {
@@ -981,19 +1258,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHelpDataforseoApiKeyRouteImport
       parentRoute: typeof AppRouteRoute
     }
-    '/_project/p/$projectId': {
-      id: '/_project/p/$projectId'
+    '/_app/billing_/fix-payment': {
+      id: '/_app/billing_/fix-payment'
+      path: '/billing/fix-payment'
+      fullPath: '/billing/fix-payment'
+      preLoaderRoute: typeof AppBillingFixPaymentRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/_app/p/$projectId': {
+      id: '/_app/p/$projectId'
       path: '/p/$projectId'
       fullPath: '/p/$projectId'
-      preLoaderRoute: typeof ProjectPProjectIdRouteRouteImport
-      parentRoute: typeof ProjectRouteRoute
+      preLoaderRoute: typeof AppPProjectIdRouteRouteImport
+      parentRoute: typeof AppRouteRoute
     }
-    '/_project/p/$projectId/': {
-      id: '/_project/p/$projectId/'
+    '/_app/p/$projectId/': {
+      id: '/_app/p/$projectId/'
       path: '/'
       fullPath: '/p/$projectId/'
-      preLoaderRoute: typeof ProjectPProjectIdIndexRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdIndexRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
     '/api/gsc/oauth/callback': {
       id: '/api/gsc/oauth/callback'
@@ -1009,159 +1293,215 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiGa4OauthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_project/p/$projectId/settings': {
-      id: '/_project/p/$projectId/settings'
+    '/_app/p/$projectId/settings': {
+      id: '/_app/p/$projectId/settings'
       path: '/settings'
       fullPath: '/p/$projectId/settings'
-      preLoaderRoute: typeof ProjectPProjectIdSettingsRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdSettingsRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/search-performance': {
-      id: '/_project/p/$projectId/search-performance'
+    '/_app/p/$projectId/search-performance': {
+      id: '/_app/p/$projectId/search-performance'
       path: '/search-performance'
       fullPath: '/p/$projectId/search-performance'
-      preLoaderRoute: typeof ProjectPProjectIdSearchPerformanceRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdSearchPerformanceRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/saved': {
-      id: '/_project/p/$projectId/saved'
+    '/_app/p/$projectId/saved': {
+      id: '/_app/p/$projectId/saved'
       path: '/saved'
       fullPath: '/p/$projectId/saved'
-      preLoaderRoute: typeof ProjectPProjectIdSavedRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdSavedRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/sam': {
-      id: '/_project/p/$projectId/sam'
+    '/_app/p/$projectId/sam': {
+      id: '/_app/p/$projectId/sam'
       path: '/sam'
       fullPath: '/p/$projectId/sam'
-      preLoaderRoute: typeof ProjectPProjectIdSamRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdSamRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/rank-tracking': {
-      id: '/_project/p/$projectId/rank-tracking'
+    '/_app/p/$projectId/rank-tracking': {
+      id: '/_app/p/$projectId/rank-tracking'
       path: '/rank-tracking'
       fullPath: '/p/$projectId/rank-tracking'
-      preLoaderRoute: typeof ProjectPProjectIdRankTrackingRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdRankTrackingRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/prompt-explorer': {
-      id: '/_project/p/$projectId/prompt-explorer'
+    '/_app/p/$projectId/prompt-explorer': {
+      id: '/_app/p/$projectId/prompt-explorer'
       path: '/prompt-explorer'
       fullPath: '/p/$projectId/prompt-explorer'
-      preLoaderRoute: typeof ProjectPProjectIdPromptExplorerRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdPromptExplorerRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/keywords': {
-      id: '/_project/p/$projectId/keywords'
+    '/_app/p/$projectId/local-seo': {
+      id: '/_app/p/$projectId/local-seo'
+      path: '/local-seo'
+      fullPath: '/p/$projectId/local-seo'
+      preLoaderRoute: typeof AppPProjectIdLocalSeoRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/keywords': {
+      id: '/_app/p/$projectId/keywords'
       path: '/keywords'
       fullPath: '/p/$projectId/keywords'
-      preLoaderRoute: typeof ProjectPProjectIdKeywordsRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdKeywordsRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/domain': {
-      id: '/_project/p/$projectId/domain'
+    '/_app/p/$projectId/domain': {
+      id: '/_app/p/$projectId/domain'
       path: '/domain'
       fullPath: '/p/$projectId/domain'
-      preLoaderRoute: typeof ProjectPProjectIdDomainRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdDomainRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/context': {
-      id: '/_project/p/$projectId/context'
+    '/_app/p/$projectId/context': {
+      id: '/_app/p/$projectId/context'
       path: '/context'
       fullPath: '/p/$projectId/context'
-      preLoaderRoute: typeof ProjectPProjectIdContextRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdContextRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/brand-lookup': {
-      id: '/_project/p/$projectId/brand-lookup'
+    '/_app/p/$projectId/brand-lookup': {
+      id: '/_app/p/$projectId/brand-lookup'
       path: '/brand-lookup'
       fullPath: '/p/$projectId/brand-lookup'
-      preLoaderRoute: typeof ProjectPProjectIdBrandLookupRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdBrandLookupRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/backlinks': {
-      id: '/_project/p/$projectId/backlinks'
+    '/_app/p/$projectId/backlinks': {
+      id: '/_app/p/$projectId/backlinks'
       path: '/backlinks'
       fullPath: '/p/$projectId/backlinks'
-      preLoaderRoute: typeof ProjectPProjectIdBacklinksRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdBacklinksRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/audit': {
-      id: '/_project/p/$projectId/audit'
-      path: '/audit'
-      fullPath: '/p/$projectId/audit'
-      preLoaderRoute: typeof ProjectPProjectIdAuditRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+    '/_app/p/$projectId/ai-visibility': {
+      id: '/_app/p/$projectId/ai-visibility'
+      path: '/ai-visibility'
+      fullPath: '/p/$projectId/ai-visibility'
+      preLoaderRoute: typeof AppPProjectIdAiVisibilityRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/settings/': {
-      id: '/_project/p/$projectId/settings/'
+    '/_app/p/$projectId/settings/': {
+      id: '/_app/p/$projectId/settings/'
       path: '/'
       fullPath: '/p/$projectId/settings/'
-      preLoaderRoute: typeof ProjectPProjectIdSettingsIndexRouteImport
-      parentRoute: typeof ProjectPProjectIdSettingsRoute
+      preLoaderRoute: typeof AppPProjectIdSettingsIndexRouteImport
+      parentRoute: typeof AppPProjectIdSettingsRoute
     }
-    '/_project/p/$projectId/reports/': {
-      id: '/_project/p/$projectId/reports/'
+    '/_app/p/$projectId/reports/': {
+      id: '/_app/p/$projectId/reports/'
       path: '/reports'
       fullPath: '/p/$projectId/reports/'
-      preLoaderRoute: typeof ProjectPProjectIdReportsIndexRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdReportsIndexRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/rank-tracking/': {
-      id: '/_project/p/$projectId/rank-tracking/'
+    '/_app/p/$projectId/rank-tracking/': {
+      id: '/_app/p/$projectId/rank-tracking/'
       path: '/'
       fullPath: '/p/$projectId/rank-tracking/'
-      preLoaderRoute: typeof ProjectPProjectIdRankTrackingIndexRouteImport
-      parentRoute: typeof ProjectPProjectIdRankTrackingRoute
+      preLoaderRoute: typeof AppPProjectIdRankTrackingIndexRouteImport
+      parentRoute: typeof AppPProjectIdRankTrackingRoute
     }
-    '/_project/p/$projectId/audit/': {
-      id: '/_project/p/$projectId/audit/'
+    '/_app/p/$projectId/local-seo/': {
+      id: '/_app/p/$projectId/local-seo/'
       path: '/'
-      fullPath: '/p/$projectId/audit/'
-      preLoaderRoute: typeof ProjectPProjectIdAuditIndexRouteImport
-      parentRoute: typeof ProjectPProjectIdAuditRoute
+      fullPath: '/p/$projectId/local-seo/'
+      preLoaderRoute: typeof AppPProjectIdLocalSeoIndexRouteImport
+      parentRoute: typeof AppPProjectIdLocalSeoRoute
     }
-    '/_project/p/$projectId/settings/integrations': {
-      id: '/_project/p/$projectId/settings/integrations'
+    '/_app/p/$projectId/audit/': {
+      id: '/_app/p/$projectId/audit/'
+      path: '/audit'
+      fullPath: '/p/$projectId/audit/'
+      preLoaderRoute: typeof AppPProjectIdAuditIndexRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/ai-visibility/': {
+      id: '/_app/p/$projectId/ai-visibility/'
+      path: '/'
+      fullPath: '/p/$projectId/ai-visibility/'
+      preLoaderRoute: typeof AppPProjectIdAiVisibilityIndexRouteImport
+      parentRoute: typeof AppPProjectIdAiVisibilityRoute
+    }
+    '/report-map/$grant/$z/$x/$y': {
+      id: '/report-map/$grant/$z/$x/$y'
+      path: '/report-map/$grant/$z/$x/$y'
+      fullPath: '/report-map/$grant/$z/$x/$y'
+      preLoaderRoute: typeof ReportMapGrantZXYRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/p/$projectId/settings/integrations': {
+      id: '/_app/p/$projectId/settings/integrations'
       path: '/integrations'
       fullPath: '/p/$projectId/settings/integrations'
-      preLoaderRoute: typeof ProjectPProjectIdSettingsIntegrationsRouteImport
-      parentRoute: typeof ProjectPProjectIdSettingsRoute
+      preLoaderRoute: typeof AppPProjectIdSettingsIntegrationsRouteImport
+      parentRoute: typeof AppPProjectIdSettingsRoute
     }
-    '/_project/p/$projectId/settings/context': {
-      id: '/_project/p/$projectId/settings/context'
+    '/_app/p/$projectId/settings/context': {
+      id: '/_app/p/$projectId/settings/context'
       path: '/context'
       fullPath: '/p/$projectId/settings/context'
-      preLoaderRoute: typeof ProjectPProjectIdSettingsContextRouteImport
-      parentRoute: typeof ProjectPProjectIdSettingsRoute
+      preLoaderRoute: typeof AppPProjectIdSettingsContextRouteImport
+      parentRoute: typeof AppPProjectIdSettingsRoute
     }
-    '/_project/p/$projectId/reports/templates': {
-      id: '/_project/p/$projectId/reports/templates'
+    '/_app/p/$projectId/reports/templates': {
+      id: '/_app/p/$projectId/reports/templates'
       path: '/reports/templates'
       fullPath: '/p/$projectId/reports/templates'
-      preLoaderRoute: typeof ProjectPProjectIdReportsTemplatesRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdReportsTemplatesRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/reports/$reportId': {
-      id: '/_project/p/$projectId/reports/$reportId'
+    '/_app/p/$projectId/reports/$reportId': {
+      id: '/_app/p/$projectId/reports/$reportId'
       path: '/reports/$reportId'
       fullPath: '/p/$projectId/reports/$reportId'
-      preLoaderRoute: typeof ProjectPProjectIdReportsReportIdRouteImport
-      parentRoute: typeof ProjectPProjectIdRouteRoute
+      preLoaderRoute: typeof AppPProjectIdReportsReportIdRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
     }
-    '/_project/p/$projectId/rank-tracking/$configId': {
-      id: '/_project/p/$projectId/rank-tracking/$configId'
+    '/_app/p/$projectId/rank-tracking/$configId': {
+      id: '/_app/p/$projectId/rank-tracking/$configId'
       path: '/$configId'
       fullPath: '/p/$projectId/rank-tracking/$configId'
-      preLoaderRoute: typeof ProjectPProjectIdRankTrackingConfigIdRouteImport
-      parentRoute: typeof ProjectPProjectIdRankTrackingRoute
+      preLoaderRoute: typeof AppPProjectIdRankTrackingConfigIdRouteImport
+      parentRoute: typeof AppPProjectIdRankTrackingRoute
     }
-    '/_project/p/$projectId/audit/issues/$resultId': {
-      id: '/_project/p/$projectId/audit/issues/$resultId'
-      path: '/issues/$resultId'
+    '/_app/p/$projectId/local-seo/$trackerId': {
+      id: '/_app/p/$projectId/local-seo/$trackerId'
+      path: '/$trackerId'
+      fullPath: '/p/$projectId/local-seo/$trackerId'
+      preLoaderRoute: typeof AppPProjectIdLocalSeoTrackerIdRouteImport
+      parentRoute: typeof AppPProjectIdLocalSeoRoute
+    }
+    '/_app/p/$projectId/ai-visibility/research': {
+      id: '/_app/p/$projectId/ai-visibility/research'
+      path: '/research'
+      fullPath: '/p/$projectId/ai-visibility/research'
+      preLoaderRoute: typeof AppPProjectIdAiVisibilityResearchRouteImport
+      parentRoute: typeof AppPProjectIdAiVisibilityRoute
+    }
+    '/_app/p/$projectId/audit/issues/$resultId': {
+      id: '/_app/p/$projectId/audit/issues/$resultId'
+      path: '/audit/issues/$resultId'
       fullPath: '/p/$projectId/audit/issues/$resultId'
-      preLoaderRoute: typeof ProjectPProjectIdAuditIssuesResultIdRouteImport
-      parentRoute: typeof ProjectPProjectIdAuditRoute
+      preLoaderRoute: typeof AppPProjectIdAuditIssuesResultIdRouteImport
+      parentRoute: typeof AppPProjectIdRouteRoute
+    }
+    '/_app/p/$projectId/ai-visibility/prompts/$promptId': {
+      id: '/_app/p/$projectId/ai-visibility/prompts/$promptId'
+      path: '/prompts/$promptId'
+      fullPath: '/p/$projectId/ai-visibility/prompts/$promptId'
+      preLoaderRoute: typeof AppPProjectIdAiVisibilityPromptsPromptIdRouteImport
+      parentRoute: typeof AppPProjectIdAiVisibilityRoute
+    }
+    '/api/local-seo/maps/$projectId/$z/$x/$y': {
+      id: '/api/local-seo/maps/$projectId/$z/$x/$y'
+      path: '/api/local-seo/maps/$projectId/$z/$x/$y'
+      fullPath: '/api/local-seo/maps/$projectId/$z/$x/$y'
+      preLoaderRoute: typeof ApiLocalSeoMapsProjectIdZXYRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -1180,14 +1520,132 @@ const AppSettingsRouteWithChildren = AppSettingsRoute._addFileChildren(
   AppSettingsRouteChildren,
 )
 
+interface AppPProjectIdAiVisibilityRouteChildren {
+  AppPProjectIdAiVisibilityResearchRoute: typeof AppPProjectIdAiVisibilityResearchRoute
+  AppPProjectIdAiVisibilityIndexRoute: typeof AppPProjectIdAiVisibilityIndexRoute
+  AppPProjectIdAiVisibilityPromptsPromptIdRoute: typeof AppPProjectIdAiVisibilityPromptsPromptIdRoute
+}
+
+const AppPProjectIdAiVisibilityRouteChildren: AppPProjectIdAiVisibilityRouteChildren =
+  {
+    AppPProjectIdAiVisibilityResearchRoute:
+      AppPProjectIdAiVisibilityResearchRoute,
+    AppPProjectIdAiVisibilityIndexRoute: AppPProjectIdAiVisibilityIndexRoute,
+    AppPProjectIdAiVisibilityPromptsPromptIdRoute:
+      AppPProjectIdAiVisibilityPromptsPromptIdRoute,
+  }
+
+const AppPProjectIdAiVisibilityRouteWithChildren =
+  AppPProjectIdAiVisibilityRoute._addFileChildren(
+    AppPProjectIdAiVisibilityRouteChildren,
+  )
+
+interface AppPProjectIdLocalSeoRouteChildren {
+  AppPProjectIdLocalSeoTrackerIdRoute: typeof AppPProjectIdLocalSeoTrackerIdRoute
+  AppPProjectIdLocalSeoIndexRoute: typeof AppPProjectIdLocalSeoIndexRoute
+}
+
+const AppPProjectIdLocalSeoRouteChildren: AppPProjectIdLocalSeoRouteChildren = {
+  AppPProjectIdLocalSeoTrackerIdRoute: AppPProjectIdLocalSeoTrackerIdRoute,
+  AppPProjectIdLocalSeoIndexRoute: AppPProjectIdLocalSeoIndexRoute,
+}
+
+const AppPProjectIdLocalSeoRouteWithChildren =
+  AppPProjectIdLocalSeoRoute._addFileChildren(
+    AppPProjectIdLocalSeoRouteChildren,
+  )
+
+interface AppPProjectIdRankTrackingRouteChildren {
+  AppPProjectIdRankTrackingConfigIdRoute: typeof AppPProjectIdRankTrackingConfigIdRoute
+  AppPProjectIdRankTrackingIndexRoute: typeof AppPProjectIdRankTrackingIndexRoute
+}
+
+const AppPProjectIdRankTrackingRouteChildren: AppPProjectIdRankTrackingRouteChildren =
+  {
+    AppPProjectIdRankTrackingConfigIdRoute:
+      AppPProjectIdRankTrackingConfigIdRoute,
+    AppPProjectIdRankTrackingIndexRoute: AppPProjectIdRankTrackingIndexRoute,
+  }
+
+const AppPProjectIdRankTrackingRouteWithChildren =
+  AppPProjectIdRankTrackingRoute._addFileChildren(
+    AppPProjectIdRankTrackingRouteChildren,
+  )
+
+interface AppPProjectIdSettingsRouteChildren {
+  AppPProjectIdSettingsContextRoute: typeof AppPProjectIdSettingsContextRoute
+  AppPProjectIdSettingsIntegrationsRoute: typeof AppPProjectIdSettingsIntegrationsRoute
+  AppPProjectIdSettingsIndexRoute: typeof AppPProjectIdSettingsIndexRoute
+}
+
+const AppPProjectIdSettingsRouteChildren: AppPProjectIdSettingsRouteChildren = {
+  AppPProjectIdSettingsContextRoute: AppPProjectIdSettingsContextRoute,
+  AppPProjectIdSettingsIntegrationsRoute:
+    AppPProjectIdSettingsIntegrationsRoute,
+  AppPProjectIdSettingsIndexRoute: AppPProjectIdSettingsIndexRoute,
+}
+
+const AppPProjectIdSettingsRouteWithChildren =
+  AppPProjectIdSettingsRoute._addFileChildren(
+    AppPProjectIdSettingsRouteChildren,
+  )
+
+interface AppPProjectIdRouteRouteChildren {
+  AppPProjectIdAiVisibilityRoute: typeof AppPProjectIdAiVisibilityRouteWithChildren
+  AppPProjectIdBacklinksRoute: typeof AppPProjectIdBacklinksRoute
+  AppPProjectIdBrandLookupRoute: typeof AppPProjectIdBrandLookupRoute
+  AppPProjectIdContextRoute: typeof AppPProjectIdContextRoute
+  AppPProjectIdDomainRoute: typeof AppPProjectIdDomainRoute
+  AppPProjectIdKeywordsRoute: typeof AppPProjectIdKeywordsRoute
+  AppPProjectIdLocalSeoRoute: typeof AppPProjectIdLocalSeoRouteWithChildren
+  AppPProjectIdPromptExplorerRoute: typeof AppPProjectIdPromptExplorerRoute
+  AppPProjectIdRankTrackingRoute: typeof AppPProjectIdRankTrackingRouteWithChildren
+  AppPProjectIdSamRoute: typeof AppPProjectIdSamRoute
+  AppPProjectIdSavedRoute: typeof AppPProjectIdSavedRoute
+  AppPProjectIdSearchPerformanceRoute: typeof AppPProjectIdSearchPerformanceRoute
+  AppPProjectIdSettingsRoute: typeof AppPProjectIdSettingsRouteWithChildren
+  AppPProjectIdIndexRoute: typeof AppPProjectIdIndexRoute
+  AppPProjectIdReportsReportIdRoute: typeof AppPProjectIdReportsReportIdRoute
+  AppPProjectIdReportsTemplatesRoute: typeof AppPProjectIdReportsTemplatesRoute
+  AppPProjectIdAuditIndexRoute: typeof AppPProjectIdAuditIndexRoute
+  AppPProjectIdReportsIndexRoute: typeof AppPProjectIdReportsIndexRoute
+  AppPProjectIdAuditIssuesResultIdRoute: typeof AppPProjectIdAuditIssuesResultIdRoute
+}
+
+const AppPProjectIdRouteRouteChildren: AppPProjectIdRouteRouteChildren = {
+  AppPProjectIdAiVisibilityRoute: AppPProjectIdAiVisibilityRouteWithChildren,
+  AppPProjectIdBacklinksRoute: AppPProjectIdBacklinksRoute,
+  AppPProjectIdBrandLookupRoute: AppPProjectIdBrandLookupRoute,
+  AppPProjectIdContextRoute: AppPProjectIdContextRoute,
+  AppPProjectIdDomainRoute: AppPProjectIdDomainRoute,
+  AppPProjectIdKeywordsRoute: AppPProjectIdKeywordsRoute,
+  AppPProjectIdLocalSeoRoute: AppPProjectIdLocalSeoRouteWithChildren,
+  AppPProjectIdPromptExplorerRoute: AppPProjectIdPromptExplorerRoute,
+  AppPProjectIdRankTrackingRoute: AppPProjectIdRankTrackingRouteWithChildren,
+  AppPProjectIdSamRoute: AppPProjectIdSamRoute,
+  AppPProjectIdSavedRoute: AppPProjectIdSavedRoute,
+  AppPProjectIdSearchPerformanceRoute: AppPProjectIdSearchPerformanceRoute,
+  AppPProjectIdSettingsRoute: AppPProjectIdSettingsRouteWithChildren,
+  AppPProjectIdIndexRoute: AppPProjectIdIndexRoute,
+  AppPProjectIdReportsReportIdRoute: AppPProjectIdReportsReportIdRoute,
+  AppPProjectIdReportsTemplatesRoute: AppPProjectIdReportsTemplatesRoute,
+  AppPProjectIdAuditIndexRoute: AppPProjectIdAuditIndexRoute,
+  AppPProjectIdReportsIndexRoute: AppPProjectIdReportsIndexRoute,
+  AppPProjectIdAuditIssuesResultIdRoute: AppPProjectIdAuditIssuesResultIdRoute,
+}
+
+const AppPProjectIdRouteRouteWithChildren =
+  AppPProjectIdRouteRoute._addFileChildren(AppPProjectIdRouteRouteChildren)
+
 interface AppRouteRouteChildren {
   AppAiRoute: typeof AppAiRoute
   AppBillingRoute: typeof AppBillingRoute
   AppProjectsRoute: typeof AppProjectsRoute
   AppSettingsRoute: typeof AppSettingsRouteWithChildren
   AppSupportRoute: typeof AppSupportRoute
-  AppTeamRoute: typeof AppTeamRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppPProjectIdRouteRoute: typeof AppPProjectIdRouteRouteWithChildren
+  AppBillingFixPaymentRoute: typeof AppBillingFixPaymentRoute
   AppHelpDataforseoApiKeyRoute: typeof AppHelpDataforseoApiKeyRoute
   AppHelpOpenrouterApiKeyRoute: typeof AppHelpOpenrouterApiKeyRoute
 }
@@ -1198,129 +1656,15 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppProjectsRoute: AppProjectsRoute,
   AppSettingsRoute: AppSettingsRouteWithChildren,
   AppSupportRoute: AppSupportRoute,
-  AppTeamRoute: AppTeamRoute,
   AppIndexRoute: AppIndexRoute,
+  AppPProjectIdRouteRoute: AppPProjectIdRouteRouteWithChildren,
+  AppBillingFixPaymentRoute: AppBillingFixPaymentRoute,
   AppHelpDataforseoApiKeyRoute: AppHelpDataforseoApiKeyRoute,
   AppHelpOpenrouterApiKeyRoute: AppHelpOpenrouterApiKeyRoute,
 }
 
 const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
   AppRouteRouteChildren,
-)
-
-interface ProjectPProjectIdAuditRouteChildren {
-  ProjectPProjectIdAuditIndexRoute: typeof ProjectPProjectIdAuditIndexRoute
-  ProjectPProjectIdAuditIssuesResultIdRoute: typeof ProjectPProjectIdAuditIssuesResultIdRoute
-}
-
-const ProjectPProjectIdAuditRouteChildren: ProjectPProjectIdAuditRouteChildren =
-  {
-    ProjectPProjectIdAuditIndexRoute: ProjectPProjectIdAuditIndexRoute,
-    ProjectPProjectIdAuditIssuesResultIdRoute:
-      ProjectPProjectIdAuditIssuesResultIdRoute,
-  }
-
-const ProjectPProjectIdAuditRouteWithChildren =
-  ProjectPProjectIdAuditRoute._addFileChildren(
-    ProjectPProjectIdAuditRouteChildren,
-  )
-
-interface ProjectPProjectIdRankTrackingRouteChildren {
-  ProjectPProjectIdRankTrackingConfigIdRoute: typeof ProjectPProjectIdRankTrackingConfigIdRoute
-  ProjectPProjectIdRankTrackingIndexRoute: typeof ProjectPProjectIdRankTrackingIndexRoute
-}
-
-const ProjectPProjectIdRankTrackingRouteChildren: ProjectPProjectIdRankTrackingRouteChildren =
-  {
-    ProjectPProjectIdRankTrackingConfigIdRoute:
-      ProjectPProjectIdRankTrackingConfigIdRoute,
-    ProjectPProjectIdRankTrackingIndexRoute:
-      ProjectPProjectIdRankTrackingIndexRoute,
-  }
-
-const ProjectPProjectIdRankTrackingRouteWithChildren =
-  ProjectPProjectIdRankTrackingRoute._addFileChildren(
-    ProjectPProjectIdRankTrackingRouteChildren,
-  )
-
-interface ProjectPProjectIdSettingsRouteChildren {
-  ProjectPProjectIdSettingsContextRoute: typeof ProjectPProjectIdSettingsContextRoute
-  ProjectPProjectIdSettingsIntegrationsRoute: typeof ProjectPProjectIdSettingsIntegrationsRoute
-  ProjectPProjectIdSettingsIndexRoute: typeof ProjectPProjectIdSettingsIndexRoute
-}
-
-const ProjectPProjectIdSettingsRouteChildren: ProjectPProjectIdSettingsRouteChildren =
-  {
-    ProjectPProjectIdSettingsContextRoute:
-      ProjectPProjectIdSettingsContextRoute,
-    ProjectPProjectIdSettingsIntegrationsRoute:
-      ProjectPProjectIdSettingsIntegrationsRoute,
-    ProjectPProjectIdSettingsIndexRoute: ProjectPProjectIdSettingsIndexRoute,
-  }
-
-const ProjectPProjectIdSettingsRouteWithChildren =
-  ProjectPProjectIdSettingsRoute._addFileChildren(
-    ProjectPProjectIdSettingsRouteChildren,
-  )
-
-interface ProjectPProjectIdRouteRouteChildren {
-  ProjectPProjectIdAuditRoute: typeof ProjectPProjectIdAuditRouteWithChildren
-  ProjectPProjectIdBacklinksRoute: typeof ProjectPProjectIdBacklinksRoute
-  ProjectPProjectIdBrandLookupRoute: typeof ProjectPProjectIdBrandLookupRoute
-  ProjectPProjectIdContextRoute: typeof ProjectPProjectIdContextRoute
-  ProjectPProjectIdDomainRoute: typeof ProjectPProjectIdDomainRoute
-  ProjectPProjectIdKeywordsRoute: typeof ProjectPProjectIdKeywordsRoute
-  ProjectPProjectIdPromptExplorerRoute: typeof ProjectPProjectIdPromptExplorerRoute
-  ProjectPProjectIdRankTrackingRoute: typeof ProjectPProjectIdRankTrackingRouteWithChildren
-  ProjectPProjectIdSamRoute: typeof ProjectPProjectIdSamRoute
-  ProjectPProjectIdSavedRoute: typeof ProjectPProjectIdSavedRoute
-  ProjectPProjectIdSearchPerformanceRoute: typeof ProjectPProjectIdSearchPerformanceRoute
-  ProjectPProjectIdSettingsRoute: typeof ProjectPProjectIdSettingsRouteWithChildren
-  ProjectPProjectIdIndexRoute: typeof ProjectPProjectIdIndexRoute
-  ProjectPProjectIdReportsReportIdRoute: typeof ProjectPProjectIdReportsReportIdRoute
-  ProjectPProjectIdReportsTemplatesRoute: typeof ProjectPProjectIdReportsTemplatesRoute
-  ProjectPProjectIdReportsIndexRoute: typeof ProjectPProjectIdReportsIndexRoute
-}
-
-const ProjectPProjectIdRouteRouteChildren: ProjectPProjectIdRouteRouteChildren =
-  {
-    ProjectPProjectIdAuditRoute: ProjectPProjectIdAuditRouteWithChildren,
-    ProjectPProjectIdBacklinksRoute: ProjectPProjectIdBacklinksRoute,
-    ProjectPProjectIdBrandLookupRoute: ProjectPProjectIdBrandLookupRoute,
-    ProjectPProjectIdContextRoute: ProjectPProjectIdContextRoute,
-    ProjectPProjectIdDomainRoute: ProjectPProjectIdDomainRoute,
-    ProjectPProjectIdKeywordsRoute: ProjectPProjectIdKeywordsRoute,
-    ProjectPProjectIdPromptExplorerRoute: ProjectPProjectIdPromptExplorerRoute,
-    ProjectPProjectIdRankTrackingRoute:
-      ProjectPProjectIdRankTrackingRouteWithChildren,
-    ProjectPProjectIdSamRoute: ProjectPProjectIdSamRoute,
-    ProjectPProjectIdSavedRoute: ProjectPProjectIdSavedRoute,
-    ProjectPProjectIdSearchPerformanceRoute:
-      ProjectPProjectIdSearchPerformanceRoute,
-    ProjectPProjectIdSettingsRoute: ProjectPProjectIdSettingsRouteWithChildren,
-    ProjectPProjectIdIndexRoute: ProjectPProjectIdIndexRoute,
-    ProjectPProjectIdReportsReportIdRoute:
-      ProjectPProjectIdReportsReportIdRoute,
-    ProjectPProjectIdReportsTemplatesRoute:
-      ProjectPProjectIdReportsTemplatesRoute,
-    ProjectPProjectIdReportsIndexRoute: ProjectPProjectIdReportsIndexRoute,
-  }
-
-const ProjectPProjectIdRouteRouteWithChildren =
-  ProjectPProjectIdRouteRoute._addFileChildren(
-    ProjectPProjectIdRouteRouteChildren,
-  )
-
-interface ProjectRouteRouteChildren {
-  ProjectPProjectIdRouteRoute: typeof ProjectPProjectIdRouteRouteWithChildren
-}
-
-const ProjectRouteRouteChildren: ProjectRouteRouteChildren = {
-  ProjectPProjectIdRouteRoute: ProjectPProjectIdRouteRouteWithChildren,
-}
-
-const ProjectRouteRouteWithChildren = ProjectRouteRoute._addFileChildren(
-  ProjectRouteRouteChildren,
 )
 
 interface AuthRouteChildren {
@@ -1353,25 +1697,37 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
-  ProjectRouteRoute: ProjectRouteRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AuthErrorRoute: AuthErrorRoute,
+  ConnectRoute: ConnectRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   VerifyEmailRoute: VerifyEmailRoute,
+  Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute:
+    Char91DotwellKnownChar93HttpMessageSignaturesDirectoryRoute,
   Char91DotwellKnownChar93OpenaiAppsChallengeRoute:
     Char91DotwellKnownChar93OpenaiAppsChallengeRoute,
   AcceptInvitationIdRoute: AcceptInvitationIdRoute,
+  ApiCspReportRoute: ApiCspReportRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiPrivacyRegionRoute: ApiPrivacyRegionRoute,
+  ApiSignUpStatusRoute: ApiSignUpStatusRoute,
   RReportIdRoute: RReportIdRoute,
+  StripeProjectsLoginRoute: StripeProjectsLoginRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiAutumnSplatRoute: ApiAutumnSplatRoute,
+  ETokenWidgetRoute: ETokenWidgetRoute,
+  ETokenDataRoute: ETokenDataRoute,
+  ReportMapGrantCopyrightRoute: ReportMapGrantCopyrightRoute,
   STokenOgDotpngRoute: STokenOgDotpngRoute,
   STokenRawRoute: STokenRawRoute,
+  ETokenIndexRoute: ETokenIndexRoute,
   STokenIndexRoute: STokenIndexRoute,
   ApiGa4OauthCallbackRoute: ApiGa4OauthCallbackRoute,
   ApiGscOauthCallbackRoute: ApiGscOauthCallbackRoute,
+  ReportMapGrantZXYRoute: ReportMapGrantZXYRoute,
+  ApiLocalSeoMapsProjectIdZXYRoute: ApiLocalSeoMapsProjectIdZXYRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

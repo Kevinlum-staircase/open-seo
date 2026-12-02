@@ -102,9 +102,9 @@ async function loadSearchConsole(
 }
 
 async function loadTrackedUrls(projectId: string) {
-  const configs = (await RankTrackingService.getConfigs(projectId)).filter(
-    (config) => config.isActive,
-  );
+  const configs = (
+    await RankTrackingService.getConfigs(projectId, null)
+  ).filter((config) => config.isActive);
   const trackers = await Promise.all(
     configs.map((config) =>
       RankTrackingService.getTracker(config.id, projectId),
