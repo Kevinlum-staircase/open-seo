@@ -12,6 +12,8 @@ const sourceDir = join(repoRoot, ".agents/skills");
 const targetDir = join(repoRoot, "plugins/openseo/skills");
 
 const skills = [
+  "ai-prompt-research",
+  "ai-visibility-audit",
   "competitive-landscape",
   "competitor-analysis",
   "keyword-clustering",
@@ -25,7 +27,7 @@ const skills = [
 ];
 
 // Replace only the skills listed above. Plugin-only skills that have no copy in
-// .agents/skills (draft-stress-test, gap-plan) live straight in the plugin
+// .agents/skills (draft-stress-test, gap-plan, backlink-watch) live straight in the plugin
 // folder and must survive the sync. A skill dropped from the list needs its
 // plugin folder deleted by hand.
 for (const skill of skills) {
