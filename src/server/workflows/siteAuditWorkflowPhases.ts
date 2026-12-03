@@ -28,6 +28,7 @@ import {
   type CrawlPhaseResult,
 } from "@/server/workflows/siteAuditWorkflowCrawl";
 import { pgStep } from "@/server/workflows/pgStep";
+import { finalizeContentLibrary } from "@/server/features/content-library/contentLibraryFinalize";
 import {
   DB_STEP,
   DISCOVERY_STEP,
@@ -395,6 +396,9 @@ async function finalizeAudit(args: {
     });
     return { issueCount: issues.length };
   });
+
+  // Content library (specs/0020): the link and search indexes (best effort).
+  await finalizeContentLibrary(step, { projectId, auditId });
 
   await pgStep(step, "finalize", DB_STEP, async () => {
     const blockedPages = await AuditRepository.countPagesByFetchClass(

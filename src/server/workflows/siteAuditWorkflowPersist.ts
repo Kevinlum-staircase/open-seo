@@ -11,6 +11,7 @@ import type {
   ScratchpadPageLinksRow,
 } from "@/server/features/audit/AuditScratchpad";
 import { AuditProgressKV } from "@/server/lib/audit/progress-kv";
+import { writeContentBatch } from "@/server/features/content-library/contentLibraryWriter";
 
 /**
  * Mega-menu/footer-heavy sites can carry 1000+ links per page; cap what we
@@ -56,6 +57,7 @@ export async function persistCrawledPages(input: {
   pages: CrawledPageResult[];
   depthByUrl: Map<string, number | null>;
   maxPages: number;
+  projectId: string;
 }): Promise<FrontierStats> {
   const {
     auditId,
@@ -73,6 +75,16 @@ export async function persistCrawledPages(input: {
   }
   const issues = pages.flatMap((page) => runPageReporters(page));
   await AuditRepository.insertCrawledBatch(auditId, pages, issues);
+  // Content library (specs/0020). Best effort: a failed write must not fail
+  // the crawl; the audit just has no library for these pages.
+  try {
+    await writeContentBatch({ projectId: input.projectId, auditId, pages });
+  } catch (error) {
+    console.warn(
+      `Failed to write content library batch for ${auditId}:`,
+      error,
+    );
+  }
 
   const links: ScratchpadPageLinksRow[] = [];
   const discovered = new Map<string, number | null>();

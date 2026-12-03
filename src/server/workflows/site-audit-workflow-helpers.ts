@@ -250,6 +250,11 @@ export async function crawlPage(
     // not just when an audit actually crawls.
     const { analyzeHtml } = await import("@/server/lib/audit/page-analyzer");
     const analysis = analyzeHtml(body, url, statusCode, responseTimeMs);
+    // Content library (specs/0020): the page's main content and in-content
+    // links, kept per audit. A separate pass, loaded the same way.
+    const { extractMainContent } =
+      await import("@/server/lib/audit/main-content");
+    const content = extractMainContent(body, url);
     // Rendered HTML can still be the loading shell (a weak render), so the
     // same check applies whether or not the page was rendered.
     const javascriptShell = analysis.javascriptShell === true;
@@ -296,6 +301,7 @@ export async function crawlPage(
           ? await sha256Hex(analysis.bodyText)
           : null,
       isHtml: true,
+      content,
       javascriptShell,
       htmlBytes: body.length,
       rateLimited,

@@ -116,6 +116,12 @@ import {
   inspectUrlsTool,
 } from "@/server/mcp/tools/search-console-tools";
 import { getAuditSearchChecksTool } from "@/server/mcp/tools/get-audit-search-checks";
+// Content library (specs/0020): page content and internal links kept per audit.
+import {
+  findInternalLinksTool,
+  getPageContentTool,
+  searchSiteContentTool,
+} from "@/server/mcp/tools/content-library-tools";
 import {
   getAuditIssuesTool,
   getAuditLighthouseTool,
@@ -341,6 +347,9 @@ export function registerOpenSeoTools(
   register(getAuditIssuesTool);
   register(getAuditPagesTool);
   register(getAuditSearchChecksTool);
+  register(getPageContentTool);
+  register(findInternalLinksTool);
+  register(searchSiteContentTool);
   register(getAuditLighthouseTool);
   register(saveReportTool);
   register(listReportsTool);

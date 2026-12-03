@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- one file covers the crawl phase's pacing, cooldown and rendering rules */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CrawledPageResult } from "@/server/lib/audit/types";
 
@@ -37,6 +38,9 @@ vi.mock("@/server/features/audit/repositories/AuditRepository", () => ({
 vi.mock("@/server/lib/audit/progress-kv", () => ({
   AuditProgressKV: { pushCrawledUrls: vi.fn() },
 }));
+vi.mock("@/server/features/content-library/contentLibraryWriter", () => ({
+  writeContentBatch: vi.fn(),
+}));
 vi.mock("@/server/workflows/pgStep", () => ({ pgStep: mocks.pgStep }));
 vi.mock("@/server/lib/audit/ids", () => ({
   deterministicAuditRowId: async (_auditId: string, url: string) => url,
@@ -60,6 +64,7 @@ let renderUsage: { cloudflareAttempts: number; contextCredits: number };
 beforeEach(async () => {
   // Load the lazy HTML parser before advancing the fake network clock.
   await import("@/server/lib/audit/page-analyzer");
+  await import("@/server/lib/audit/main-content");
   vi.useFakeTimers();
   vi.setSystemTime(0);
   saved = [];
@@ -124,6 +129,7 @@ function crawl(
     },
     {
       auditId: "audit",
+      projectId: "project",
       workflowInstanceId: "workflow",
       origin: ORIGIN,
       maxPages,
