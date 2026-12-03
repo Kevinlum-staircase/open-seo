@@ -34,8 +34,9 @@ import {
 } from "@/client/components/ui/alert";
 import { DataTableTabs } from "@/client/components/table/DataTableToolbar";
 import { TabsTrigger } from "@/client/components/ui/tabs";
+import { InternalLinksTab } from "@/client/features/audit/results/InternalLinksTab";
 
-type ResultsTab = "issues" | "pages" | "performance";
+type ResultsTab = "issues" | "pages" | "performance" | "links";
 
 export function ResultsView({
   projectId,
@@ -187,6 +188,13 @@ export function ResultsView({
           tabs={tabs}
         />
       )}
+      {activeTab === "links" && (
+        <InternalLinksTab
+          projectId={projectId}
+          auditId={audit.id}
+          tabs={tabs}
+        />
+      )}
       {activeTab === "performance" && (
         <PerformanceTable
           auditId={audit.id}
@@ -243,6 +251,8 @@ function ResultsHeader({
   const tabs: Array<{ tab: ResultsTab; label: string }> = [
     { tab: "issues", label: `Issues (${issueCount})` },
     { tab: "pages", label: `Pages (${pageCount})` },
+    // Content library (specs/0020).
+    { tab: "links", label: "Internal links" },
     ...(hasPerformanceTab
       ? [
           {
@@ -261,7 +271,10 @@ function ResultsHeader({
         if (next) onTabChange(next.tab);
       }}
       actions={
-        <ExportMenu actions={["sheets", "csv", "json"]} onExport={onExport} />
+        // The Internal links tab has nothing to export.
+        activeTab === "links" ? undefined : (
+          <ExportMenu actions={["sheets", "csv", "json"]} onExport={onExport} />
+        )
       }
     >
       {tabs.map(({ label, tab }) => (

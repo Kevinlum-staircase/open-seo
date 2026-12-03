@@ -66,6 +66,8 @@ const MAX_QUEUED_PERSIST_BATCHES = 2;
 
 type CrawlPhaseParams = {
   auditId: string;
+  /** Where the content library's files go (specs/0020). */
+  projectId: string;
   workflowInstanceId: string;
   origin: string;
   maxPages: number;
@@ -324,6 +326,7 @@ async function runCrawlChunk(
           pages,
           depthByUrl,
           maxPages,
+          projectId: input.projectId,
         }),
       )
       .finally(() => {

@@ -14,7 +14,7 @@ const getAuditSearchChecksSchema = z.object({
 /** The check's schema is a loose Zod object (it keeps unknown keys for MCP),
  *  whose `[x: string]: unknown` signatures TanStack cannot prove serializable.
  *  This drops those; the known fields and real records are unchanged. */
-type WithoutIndexSignatures<T> = T extends (infer Item)[]
+export type WithoutIndexSignatures<T> = T extends (infer Item)[]
   ? WithoutIndexSignatures<Item>[]
   : T extends object
     ? {
