@@ -131,6 +131,12 @@ export async function persistCrawledPages(input: {
     })),
     links,
     discovered: Array.from(discovered, ([url, depth]) => ({ url, depth })),
+    // Tracking IDs (specs/0021): tallied here, not by rereading files later.
+    tracking: pages.flatMap((page) =>
+      page.tracking
+        ? [{ pageId: page.id, url: page.url, ids: page.tracking }]
+        : [],
+    ),
   });
 
   await AuditRepository.updateAuditProgress(auditId, input.workflowInstanceId, {

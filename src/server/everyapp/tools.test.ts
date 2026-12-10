@@ -91,7 +91,7 @@ describe("OpenSEO's tools on the Every App gateway", () => {
     expect(response.status).toBe(200);
     const catalog = await response.json<ToolsListResponseV1>();
     expect(catalog.warnings ?? []).toEqual([]);
-    expect(catalog.tools).toHaveLength(91); // upstream 85 + get_draft_benchmark, get_audit_search_checks, get_backlink_changes, get_page_content, find_internal_links, search_site_content
+    expect(catalog.tools).toHaveLength(94); // upstream 85 + list_tag_manager_containers, set_tag_manager_container, get_tag_manager_setup, get_draft_benchmark, get_audit_search_checks, get_backlink_changes, get_page_content, find_internal_links, search_site_content
     expect(catalog.instructions?.length).toBeLessThanOrEqual(1024);
     for (const tool of catalog.tools) {
       expect(tool.description.length, tool.name).toBeLessThanOrEqual(2048);

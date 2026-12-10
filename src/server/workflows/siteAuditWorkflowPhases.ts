@@ -453,6 +453,9 @@ async function runScratchpadLinkChecks(
   });
 
   return [
+    // Fork (specs/0021): tracking coverage, tallied in the scratchpad during the
+    // crawl, so finalize reads no content files.
+    ...(await scratchpad.getTrackingIssues(startUrl)),
     ...brokenLinks.map((row) => ({
       issueType: "broken-internal-link" as const,
       pageId: row.sourcePageId,

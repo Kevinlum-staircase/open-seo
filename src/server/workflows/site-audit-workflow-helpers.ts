@@ -255,6 +255,10 @@ export async function crawlPage(
     const { extractMainContent } =
       await import("@/server/lib/audit/main-content");
     const content = extractMainContent(body, url);
+    // Tracking IDs (specs/0021): a pure regex scan of the same HTML.
+    const { detectTrackingIds } =
+      await import("@/server/lib/audit/tracking-ids");
+    const tracking = detectTrackingIds(body);
     // Rendered HTML can still be the loading shell (a weak render), so the
     // same check applies whether or not the page was rendered.
     const javascriptShell = analysis.javascriptShell === true;
@@ -302,6 +306,7 @@ export async function crawlPage(
           : null,
       isHtml: true,
       content,
+      tracking,
       javascriptShell,
       htmlBytes: body.length,
       rateLimited,

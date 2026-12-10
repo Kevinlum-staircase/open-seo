@@ -282,6 +282,31 @@ export const AUDIT_ISSUE_TYPES = {
     howToFix:
       "Add links from higher-level pages (hubs, category pages, navigation) to flatten the path to this page.",
   },
+  // Fork additions (specs/0021): tracking coverage.
+  "tracking-missing": {
+    severity: "warning",
+    title: "Tracking missing",
+    explanation:
+      "Most pages on this site load a Google Tag Manager, Google Analytics, Google Ads or Meta pixel ID that this page does not load. Visits and enquiries on this page may not be counted.",
+    howToFix:
+      "Add the same tracking snippet this site's other pages use (usually in the site template or theme, or through the tag manager), then re-run the audit. If the snippet is injected by the website builder or only after cookie consent, it may not show in the page's HTML: check the page in Tag Manager preview or GA4 real-time reports.",
+  },
+  "tracking-partial": {
+    severity: "info",
+    title: "Tracking ID on only some pages",
+    explanation:
+      "A Google Tag Manager, Google Analytics, Google Ads or Meta pixel ID was found on fewer than half of the crawled pages, so it was not treated as the site's own and no pages were flagged for lacking it. This is normal for a pixel that belongs to one landing page or campaign.",
+    howToFix:
+      "If the ID should be on every page, add it to the site template and re-run the audit. If it is meant for specific pages only, no action is needed.",
+  },
+  "tracking-not-detected": {
+    severity: "info",
+    title: "No tracking detected",
+    explanation:
+      "None of the crawled pages loaded a Google Tag Manager, Google Analytics, Google Ads or Meta pixel ID in their HTML. Some website builders, including Wix, add analytics in ways the crawl cannot see, and tracking loaded only after cookie consent is also invisible to it.",
+    howToFix:
+      "Check Google Analytics real-time reports or Tag Manager preview to confirm tracking really is missing. If it is, add the tracking snippet to the site template.",
+  },
 } as const satisfies Record<string, AuditIssueDescriptor>;
 
 export type AuditIssueType = keyof typeof AUDIT_ISSUE_TYPES;
