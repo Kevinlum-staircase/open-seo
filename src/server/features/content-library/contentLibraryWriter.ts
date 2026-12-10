@@ -54,6 +54,7 @@ export type LibraryPage = Pick<
   | "statusCode"
   | "wordCount"
   | "content"
+  | "tracking"
 >;
 
 function toPageContentFile(page: LibraryPage): PageContentFile | null {
@@ -81,6 +82,7 @@ function toPageContentFile(page: LibraryPage): PageContentFile | null {
       inContent: link.inContent,
       nofollow: link.isNofollow,
     })),
+    tracking: page.tracking,
   };
 }
 

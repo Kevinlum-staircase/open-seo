@@ -21,6 +21,11 @@
 import { DurableObject, env } from "cloudflare:workers";
 import type { CrawlThrottleState } from "@/server/lib/audit/crawl-throttle";
 import {
+  findTrackingGaps,
+  type TrackingIds,
+} from "@/server/lib/audit/tracking-ids";
+import { trackingIssuesFromGaps } from "@/server/lib/audit/tracking-issues";
+import {
   BROKEN_LINKS_SQL,
   FRONTIER_CLAIM_SQL,
   FRONTIER_DISCOVER_SQL,
@@ -78,6 +83,11 @@ interface RecordBatchInput {
   links: ScratchpadPageLinksRow[];
   /** Newly discovered same-origin URLs to enqueue (already policy-filtered). */
   discovered: Array<{ url: string; depth: number | null }>;
+  /**
+   * Tracking IDs per crawled HTML page (specs/0021). Optional: a workflow
+   * instance in flight across a deploy replays batches without it.
+   */
+  tracking?: Array<{ pageId: string; url: string; ids: TrackingIds }>;
 }
 
 interface BrokenLinkRow {
@@ -93,6 +103,7 @@ interface OrphanPageRow {
 }
 
 const BROKEN_LINK_ISSUE_CAP = 2_000;
+const TRACKING_ISSUE_CAP = 2_000;
 const CLEANUP_AFTER_MS = 7 * 24 * 60 * 60 * 1000;
 /**
  * Stop storing link targets once the database reaches this size. The link
@@ -222,7 +233,38 @@ export class AuditScratchpad extends DurableObject {
     for (const found of input.discovered) {
       this.ctx.storage.sql.exec(FRONTIER_DISCOVER_SQL, found.url, found.depth);
     }
+    for (const page of input.tracking ?? []) {
+      this.ctx.storage.sql.exec(
+        `INSERT OR REPLACE INTO page_tracking (page_id, url, ids_json) VALUES (?, ?, ?)`,
+        page.pageId,
+        page.url,
+        JSON.stringify(page.ids),
+      );
+    }
     return this.stats();
+  }
+
+  /**
+   * Which crawled pages lack the site's usual tracking IDs (specs/0021).
+   * Reads one small row per page through the cursor, never the pages' files.
+   */
+  async getTrackingIssues(startUrl: string) {
+    const rows = this.ctx.storage.sql
+      .exec<{ page_id: string; url: string; ids_json: string }>(
+        `SELECT page_id, url, ids_json FROM page_tracking ORDER BY url`,
+      )
+      .toArray()
+      .map((row) => ({
+        pageId: row.page_id,
+        url: row.url,
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- written by recordBatch above
+        ids: JSON.parse(row.ids_json) as TrackingIds,
+      }));
+    const gaps = findTrackingGaps(rows);
+    return trackingIssuesFromGaps(
+      { ...gaps, pages: gaps.pages.slice(0, TRACKING_ISSUE_CAP) },
+      startUrl,
+    );
   }
 
   /** Return unattempted leases to the queue (chunk soft-deadline hit). */

@@ -7,6 +7,7 @@ import type { PageFetchClass } from "@/shared/audit-fetch-class";
 import { MIN_AUDIT_PAGES, PAID_MAX_AUDIT_PAGES } from "@/shared/audit-limits";
 import { jsonCodec } from "@/shared/json";
 import type { MainContent } from "@/server/lib/audit/main-content";
+import type { TrackingIds } from "@/server/lib/audit/tracking-ids";
 
 export type LighthouseStrategy = "auto" | "none";
 
@@ -159,6 +160,11 @@ export interface CrawledPageResult {
    * Transient — written to R2 by the persist step, never to the database.
    */
   content?: MainContent;
+  /**
+   * Tracking IDs the page loads (specs/0021). Transient: tallied in the
+   * scratchpad and written into the content library page file.
+   */
+  tracking?: TrackingIds;
   /** App shell, rendered or not; transient signal for the per-page issue reporter. */
   javascriptShell?: boolean;
   /**

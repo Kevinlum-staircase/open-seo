@@ -32,6 +32,15 @@ export const pageContentFileSchema = z.object({
   modifiedAt: z.string().nullable(),
   images: z.array(z.object({ src: z.string(), alt: z.string().nullable() })),
   links: z.array(pageLinkSchema.extend({ nofollow: z.boolean() })),
+  /** Tracking IDs the page loads (specs/0021). Absent in older files. */
+  tracking: z
+    .object({
+      gtm: z.array(z.string()),
+      ga4: z.array(z.string()),
+      ads: z.array(z.string()),
+      meta: z.array(z.string()),
+    })
+    .optional(),
 });
 export type PageContentFile = z.infer<typeof pageContentFileSchema>;
 

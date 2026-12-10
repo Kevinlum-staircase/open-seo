@@ -47,6 +47,13 @@ export const SCRATCHPAD_SCHEMA_SQL = `
     redirect_url TEXT
   );
   CREATE INDEX IF NOT EXISTS page_mirror_redirect_idx ON page_mirror (redirect_url);
+  -- Fork (specs/0021): the tracking IDs each crawled HTML page loads, one
+  -- small row per page, tallied at finalize. Scratchpad only: wiped with it.
+  CREATE TABLE IF NOT EXISTS page_tracking (
+    page_id TEXT PRIMARY KEY,
+    url TEXT NOT NULL,
+    ids_json TEXT NOT NULL
+  ) WITHOUT ROWID;
 `;
 
 /**

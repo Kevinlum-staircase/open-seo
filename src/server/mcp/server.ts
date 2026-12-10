@@ -63,6 +63,12 @@ import {
   getSearchOpportunitiesTool,
 } from "@/server/mcp/tools/google-analytics-tools";
 import { createProjectTool } from "@/server/mcp/tools/create-project";
+// Fork (specs/0021): read-only Tag Manager tools.
+import {
+  getTagManagerSetupTool,
+  listTagManagerContainersTool,
+  setTagManagerContainerTool,
+} from "@/server/mcp/tools/tag-manager-tools";
 import {
   listGoogleAnalyticsPropertiesTool,
   listSearchConsoleSitesTool,
@@ -340,6 +346,9 @@ export function registerOpenSeoTools(
   register(getGoogleAnalyticsEcommercePerformanceTool);
   register(getGoogleAnalyticsSiteSearchTool);
   register(getGoogleAnalyticsAudienceBreakdownTool);
+  register(listTagManagerContainersTool);
+  register(setTagManagerContainerTool);
+  register(getTagManagerSetupTool);
   register(runSiteAuditTool);
   register(listSiteAuditsTool);
   register(deleteSiteAuditTool);

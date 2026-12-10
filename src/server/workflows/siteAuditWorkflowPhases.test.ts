@@ -226,6 +226,7 @@ describe("app-shell crawl coverage", () => {
       // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion
       vi.mocked(getAuditScratchpad).mockReturnValue({
         runFinalizeChecks: finalize,
+        getTrackingIssues: vi.fn().mockResolvedValue([]),
         destroy: vi.fn(),
       } as unknown as ReturnType<typeof getAuditScratchpad>);
       pgStepMock.mockImplementation(
